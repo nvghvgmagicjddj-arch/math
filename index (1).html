@@ -1,0 +1,3915 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Высшая математика • 1 семестр — Тренажёр к экзамену</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=cOZya3SKC9X_NrOEMpKLZ3cU2MCwlcbQIc2j8E8MY8-4AR5IG9eh24BPC8kDmC8azejx-N01Ses4_qugmJ-m6UkguLei8Ad3cHtVWhwIJQ7OtAyw7AvlMPmkMF0gkiLBo7k9FGmwlTL0csADDCoNlXe5r0N1SX5oQ4C0taeMuGTlo8bbObaAkGs58TyYtFGZ4_MymHw7CKZVx2QVVyz4zAnpmWWK9Re7f4VzJC1nCpCtzsz4xPr9ssmI_EOyzkghebUs_d1FmZ20DwX0QOm8dsr9pNdIVm8DAuH7PbNvQ9-YP0IjEbwZss5rEEMzgolc" charset="UTF-8"></script><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="if(window.renderMath)window.renderMath();"></script>
+<!-- ПРИ ЖЕЛАНИИ ВСТАВЬТЕ СЮДА КОД ЯНДЕКС.МЕТРИКИ ИЛИ GOATCOUNTER -->
+<style>
+  :root {
+    --bg: #0b1120;
+    --surface: #151f32;
+    --surface-2: #1e293b;
+    --surface-3: #273549;
+    --border: #334155;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --accent: #38bdf8;
+    --accent-dark: #0284c7;
+    --ok: #22c55e;
+    --ok-bg: rgba(34, 197, 94, 0.14);
+    --err: #ef4444;
+    --err-bg: rgba(239, 68, 68, 0.14);
+    --warn: #f59e0b;
+    --warn-bg: rgba(245, 158, 11, 0.14);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    min-height: 100vh;
+    padding-bottom: 76px;
+  }
+
+  /* Header */
+  header {
+    background: rgba(15, 23, 42, 0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 18px;
+    position: sticky;
+    top: 0;
+    z-index: 30;
+  }
+  .header-inner {
+    max-width: 980px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .brand { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .brand h1 { font-size: 1.15rem; font-weight: 800; letter-spacing: -0.02em; }
+  .badge-trap {
+    background: var(--warn-bg);
+    color: #fbbf24;
+    border: 1px solid rgba(245, 158, 11, 0.4);
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    text-transform: uppercase;
+  }
+  .save-indicator {
+    font-size: 0.72rem;
+    color: #4ade80;
+    background: rgba(34, 197, 94, 0.12);
+    border: 1px solid rgba(34, 197, 94, 0.28);
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex-wrap: wrap;
+  }
+  .stats-bar { display: flex; gap: 6px; flex-wrap: wrap; }
+  .stat-pill {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 4px 9px;
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+  .stat-pill b { color: var(--text); }
+  .stat-pill.ok b { color: var(--ok); }
+  .stat-pill.err b { color: var(--err); }
+  .stat-pill.streak b { color: #fbbf24; }
+
+  .hdr-btn {
+    background: var(--surface-2);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 5px 10px;
+    font-size: 0.79rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: 0.15s;
+  }
+  .hdr-btn:hover { border-color: var(--accent); color: #fff; }
+  .hdr-btn.primary {
+    background: linear-gradient(135deg, #0284c7, #2563eb);
+    color: #fff;
+    border-color: rgba(56, 189, 248, 0.5);
+  }
+  .hdr-btn.primary:hover { filter: brightness(1.12); transform: translateY(-1px); }
+
+  main { max-width: 980px; margin: 16px auto; padding: 0 14px; }
+
+  /* Horizontal scrollable tabs */
+  .nav-tabs {
+    display: flex;
+    gap: 7px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    padding-bottom: 4px;
+    margin-bottom: 16px;
+  }
+  .nav-tabs::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    flex-shrink: 0;
+    background: var(--surface);
+    color: var(--muted);
+    border: 1px solid var(--border);
+    padding: 8px 13px;
+    border-radius: 10px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.15s;
+    white-space: nowrap;
+  }
+  .tab-btn:hover { border-color: var(--accent); color: var(--text); }
+  .tab-btn.active {
+    background: var(--accent-dark);
+    color: #fff;
+    border-color: var(--accent);
+    box-shadow: 0 4px 12px rgba(2, 132, 199, 0.35);
+  }
+
+  /* Progress bar */
+  .progress-wrap {
+    width: 100%;
+    height: 5px;
+    background: var(--surface-2);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 14px;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #0284c7, #38bdf8);
+    border-radius: 999px;
+    transition: width 0.25s ease;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 14px;
+    box-shadow: 0 10px 28px rgba(0,0,0,0.28);
+  }
+  .resume-banner {
+    background: linear-gradient(90deg, rgba(2,132,199,0.2), rgba(21,31,50,0.95));
+    border: 1px solid rgba(56,189,248,0.4);
+    border-radius: 12px;
+    padding: 10px 14px;
+    margin-bottom: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 0.85rem;
+  }
+  .q-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+  .q-tags { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .tag {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    padding: 3px 9px;
+    border-radius: 8px;
+    font-weight: 600;
+  }
+  .status-new { color: #38bdf8; }
+  .status-hard { color: #f87171; border-color: rgba(239,68,68,0.45); background: rgba(239,68,68,0.08); }
+  .status-mid { color: #fbbf24; }
+  .status-ok { color: #4ade80; border-color: rgba(34,197,94,0.45); background: rgba(34,197,94,0.08); }
+  .type-theory { color: #a5b4fc; border-color: rgba(129,140,248,0.4); background: rgba(99,102,241,0.12); }
+  .type-practice { color: #5eead4; border-color: rgba(45,212,191,0.4); background: rgba(20,184,166,0.12); }
+  .type-trap { color: #fcd34d; border-color: rgba(245,158,11,0.45); background: rgba(245,158,11,0.12); }
+
+  .q-text {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 18px;
+    color: #fff;
+    line-height: 1.6;
+  }
+  .opts { display: flex; flex-direction: column; gap: 10px; }
+  .opt-btn {
+    text-align: left;
+    background: var(--surface-2);
+    color: var(--text);
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 13px 15px;
+    font-size: 0.95rem;
+    line-height: 1.45;
+    cursor: pointer;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    transition: all 0.14s ease;
+  }
+  .opt-btn:hover:not(:disabled) {
+    border-color: var(--accent);
+    background: var(--surface-3);
+    transform: translateX(2px);
+  }
+  .opt-btn:disabled { cursor: default; }
+  .opt-letter {
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 0.82rem;
+    color: var(--accent);
+  }
+  .opt-key-hint {
+    margin-left: auto;
+    font-size: 0.72rem;
+    color: var(--muted);
+    background: rgba(15, 23, 42, 0.6);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 1px 6px;
+    flex-shrink: 0;
+  }
+  .opt-btn.correct { background: var(--ok-bg); border-color: var(--ok); }
+  .opt-btn.correct .opt-letter { background: var(--ok); color: #052e16; border-color: var(--ok); }
+  .opt-btn.wrong { background: var(--err-bg); border-color: var(--err); }
+  .opt-btn.wrong .opt-letter { background: var(--err); color: #fff; border-color: var(--err); }
+
+  .exp-box {
+    margin-top: 16px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    background: rgba(11, 17, 32, 0.8);
+    border: 1px solid rgba(245, 158, 11, 0.3);
+    border-left: 4px solid var(--warn);
+    font-size: 0.93rem;
+    color: #e2e8f0;
+    line-height: 1.55;
+  }
+  .exp-box.is-ok { border-left-color: var(--ok); border-color: rgba(34, 197, 94, 0.3); }
+  .exp-box.is-ok b { color: #4ade80; }
+  .exp-box.is-err b { color: #f87171; }
+
+  .actions-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 18px;
+  }
+  .actions-left { display: flex; gap: 8px; flex-wrap: wrap; }
+  .kbd-tip {
+    font-size: 0.75rem;
+    color: var(--muted);
+    margin-top: 12px;
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  kbd {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1px 5px;
+    font-size: 0.72rem;
+    font-family: inherit;
+    color: var(--text);
+  }
+
+  .btn {
+    background: var(--accent-dark);
+    color: #fff;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 0.88rem;
+    cursor: pointer;
+    transition: 0.15s;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .btn:hover { background: var(--accent); color: #0f172a; }
+  .btn-ok {
+    background: #16a34a;
+    color: #fff;
+  }
+  .btn-ok:hover { background: #22c55e; color: #052e16; }
+  .btn-sec {
+    background: var(--surface-2);
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+  .btn-sec:hover { border-color: var(--accent); background: var(--surface-3); color: #fff; }
+  .btn-danger {
+    background: rgba(239,68,68,0.16);
+    color: #fca5a5;
+    border: 1px solid rgba(239,68,68,0.4);
+  }
+  .btn-danger:hover { background: var(--err); color: #fff; }
+
+  /* Question Navigator Map */
+  .q-map-wrap {
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+  }
+  .q-map-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-bottom: 8px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .q-map-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    max-height: 140px;
+    overflow-y: auto;
+  }
+  .q-dot {
+    width: 30px;
+    height: 28px;
+    border-radius: 7px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--muted);
+    font-size: 0.76rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.12s;
+  }
+  .q-dot:hover { border-color: var(--accent); color: #fff; }
+  .q-dot.cur { border: 2px solid var(--accent); color: #fff; background: rgba(56,189,248,0.2); }
+  .q-dot.done-ok { background: var(--ok-bg); border-color: var(--ok); color: #4ade80; }
+  .q-dot.done-err { background: var(--err-bg); border-color: var(--err); color: #f87171; }
+
+  /* Modules & Profile KPI Grid */
+  .mod-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 12px;
+  }
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .kpi-box {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 13px;
+  }
+  .kpi-label { font-size: 0.76rem; color: var(--muted); margin-bottom: 4px; }
+  .kpi-val { font-size: 1.35rem; font-weight: 800; color: #fff; }
+  .kpi-sub { font-size: 0.74rem; color: var(--muted); margin-top: 2px; }
+  .kpi-box.accent { border-color: rgba(56, 189, 248, 0.45); background: rgba(2, 132, 199, 0.12); }
+  .kpi-box.accent .kpi-val { color: var(--accent); }
+
+  .mod-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px;
+    cursor: pointer;
+    transition: 0.15s;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .mod-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .mod-card h3 { font-size: 0.96rem; margin-bottom: 8px; color: #fff; }
+  .mod-card p { font-size: 0.82rem; color: var(--muted); }
+  .mod-bar {
+    width: 100%;
+    height: 6px;
+    background: var(--surface-2);
+    border-radius: 999px;
+    margin-top: 10px;
+    overflow: hidden;
+  }
+  .mod-bar-fill { height: 100%; background: var(--ok); border-radius: 999px; }
+  .mod-resume {
+    margin-top: 8px;
+    display: inline-block;
+    font-size: 0.78rem;
+    color: #38bdf8;
+    font-weight: 700;
+  }
+
+
+  .filter-bar { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+  .filter-pill {
+    background: var(--surface-2);
+    color: var(--muted);
+    border: 1px solid var(--border);
+    padding: 5px 11px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .filter-pill.active { background: var(--accent-dark); color: #fff; border-color: var(--accent); }
+
+  .history-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    margin-bottom: 8px;
+  }
+  .history-item.ok { border-left: 4px solid var(--ok); }
+  .history-item.err { border-left: 4px solid var(--err); }
+  .history-meta { font-size: 0.76rem; color: var(--muted); margin-bottom: 4px; }
+  .history-q { font-size: 0.91rem; font-weight: 600; color: #fff; }
+
+  .ticket-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px;
+    margin-bottom: 12px;
+  }
+  .ticket-q { font-weight: 700; font-size: 0.98rem; margin: 8px 0 12px; color: #fff; }
+  .ticket-ans {
+    background: rgba(11, 17, 32, 0.75);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-size: 0.9rem;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .ticket-ans b { color: var(--accent); }
+
+  .search-input {
+    width: 100%;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: #fff;
+    font-size: 0.92rem;
+    margin-bottom: 12px;
+  }
+  .search-input:focus { outline: none; border-color: var(--accent); }
+
+  table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+  th, td {
+    border: 1px solid var(--border);
+    padding: 9px 11px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th { background: var(--surface-2); color: var(--accent); }
+  tr:nth-child(even) td { background: rgba(15,23,42,0.35); }
+
+  /* Modals & Drawers */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(2, 6, 23, 0.75);
+    backdrop-filter: blur(4px);
+    z-index: 50;
+    display: flex;
+    justify-content: flex-end;
+  }
+  .drawer {
+    width: min(540px, 100vw);
+    height: 100%;
+    background: var(--surface);
+    border-left: 1px solid var(--border);
+    padding: 18px;
+    overflow-y: auto;
+    box-shadow: -10px 0 30px rgba(0,0,0,0.5);
+  }
+  .drawer-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .toast {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #1e293b;
+    color: #fff;
+    border: 1px solid var(--accent);
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-size: 0.86rem;
+    font-weight: 600;
+    z-index: 80;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.5);
+  }
+
+  .hidden { display: none !important; }
+  .katex { font-size: 1.03em; }
+
+  @media (max-width: 640px) {
+    .opt-key-hint, .kbd-tip { display: none; }
+    .card { padding: 15px; }
+    .q-text { font-size: 1.02rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <h1 id="appTitle">Высшая математика • 1 семестр</h1>
+      <span class="badge-trap" id="appBadge">130 вопросов</span>
+      <span class="save-indicator" id="saveBadge">✓ Сохранено</span>
+    </div>
+    <div class="header-right">
+      <div class="stats-bar" id="statsBar"></div>
+      <button class="hdr-btn" id="hdrProfileBtn" onclick="switchTab('profile')" title="Профиль и личная статистика">👤 Профиль</button>
+      <button class="hdr-btn primary" onclick="openFormulaDrawer()" title="Быстрый справочник формул (клавиша H)">∑ Формулы</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="nav-tabs" id="navTabs">
+    <button class="tab-btn active" data-tab="infinite">∞ Бесконечный</button>
+    <button class="tab-btn" data-tab="modules">Модули и база</button>
+    <button class="tab-btn" data-tab="exam">Экзамен</button>
+    <button class="tab-btn" data-tab="mistakes">Ошибки (<span id="errCount">0</span>)</button>
+    <button class="tab-btn" data-tab="favs">Избранное (<span id="favCount">0</span>)</button>
+    <button class="tab-btn" data-tab="profile">👤 Профиль</button>
+    <button class="tab-btn" data-tab="tickets">Билеты (<span id="ticketsCount">0</span>)</button>
+    <button class="tab-btn" data-tab="cheat">Шпаргалка</button>
+    <button class="tab-btn" data-tab="history">История (<span id="histCount">0</span>)</button>
+  </div>
+
+  <div id="viewContainer"></div>
+</main>
+
+<!-- Quick Formula Drawer -->
+<div class="modal-backdrop hidden" id="formulaModal" onclick="if(event.target===this)closeFormulaDrawer()">
+  <div class="drawer">
+    <div class="drawer-head">
+      <h2 style="font-size:1.08rem;">∑ Быстрый справочник формул</h2>
+      <button class="btn btn-sec" style="padding:5px 10px;" onclick="closeFormulaDrawer()">✕ Закрыть</button>
+    </div>
+    <input type="text" class="search-input" id="drawerSearch" placeholder="Поиск: Крамер, эллипс, разрыв, синус...">
+    <div id="drawerBody"></div>
+  </div>
+</div>
+
+<div class="toast hidden" id="toastBox"></div>
+
+<script>
+const CONFIG = {
+  appTitle: "Высшая математика • 1 семестр",
+  appBadge: "130 вопросов",
+  storageKey: "vyshmat_sem1_spmi_2026_v1",
+  examQuestionsCount: 20,
+  examMinutes: 25,
+  examMaxErrors: 2,
+  // Вставьте сюда URL развёрнутого Google Apps Script (Web App), чтобы включить общий Топ:
+  statsUrl: "https://script.google.com/macros/s/AKfycbwfMEB76A9rbq1ZjYilcrphtMlDsfB4YzycygIKXBRZidqtNoY8oqvHBkHkSU9NhdsJ/exec"
+};
+
+const MOD_NAMES = {
+  1: "Модуль 1. Линейная алгебра",
+  2: "Модуль 2. Векторная алгебра",
+  3: "Модуль 3. Аналитическая геометрия",
+  4: "Модуль 4. Математический анализ"
+};
+
+const QUESTIONS = [
+  {
+    "id": 1,
+    "m": 1,
+    "q": "Какую размерность имеет произведение $A \\cdot B$, если $A$ имеет размерность $3 \\times 4$, а $B$ — $4 \\times 2$?",
+    "opts": [
+      "$3 \\times 2$",
+      "$4 \\times 4$",
+      "$2 \\times 3$",
+      "Произведение не определено"
+    ],
+    "a": 0,
+    "exp": "При умножении матрицы $A_{m \\times n}$ на $B_{n \\times q}$ получается матрица размера $m \\times q$, то есть $3 \\times 2$. Ловушка: перепутать внешние и внутренние размерности ($4 \\times 4$).",
+    "type": "practice"
+  },
+  {
+    "id": 2,
+    "m": 1,
+    "q": "Чему равны все элементы главной диагонали кососимметрической матрицы $A = -A^T$?",
+    "opts": [
+      "$0$",
+      "$1$",
+      "$-1$",
+      "Любым вещественным числам"
+    ],
+    "a": 0,
+    "exp": "Из условия $a_{ij} = -a_{ji}$ при $i = j$ следует $a_{ii} = -a_{ii} \\Rightarrow 2a_{ii} = 0 \\Rightarrow a_{ii} = 0$. Ловушка: перепутать с симметрической ($A = A^T$) или единичной матрицей.",
+    "type": "trap"
+  },
+  {
+    "id": 3,
+    "m": 1,
+    "q": "Какое равенство верно для транспонирования произведения согласованных матриц $A$ и $B$?",
+    "opts": [
+      "$(AB)^T = B^T A^T$",
+      "$(AB)^T = A^T B^T$",
+      "$(AB)^T = (BA)^T$",
+      "$(AB)^T = -B^T A^T$"
+    ],
+    "a": 0,
+    "exp": "При транспонировании произведения порядок сомножителей меняется на обратный: $(AB)^T = B^T A^T$. Ловушка: забыть поменять порядок множителей, как при сложении.",
+    "type": "trap"
+  },
+  {
+    "id": 4,
+    "m": 1,
+    "q": "Если $A$ — матрица-строка размера $1 \\times 3$, а $B$ — матрица-столбец размера $3 \\times 1$, то чем является $B \\cdot A$?",
+    "opts": [
+      "Матрицей $3 \\times 3$",
+      "Матрицей $1 \\times 1$",
+      "Скалярным числом",
+      "Произведение не определено"
+    ],
+    "a": 0,
+    "exp": "$B_{3\\times 1} \\cdot A_{1\\times 3}$ имеет размерность $3 \\times 3$. Ловушка: $A \\cdot B$ дало бы матрицу $1 \\times 1$, но здесь порядок множителей $B \\cdot A$.",
+    "type": "trap"
+  },
+  {
+    "id": 5,
+    "m": 1,
+    "q": "Вычислите определитель $\\begin{vmatrix} 5 & -2 \\\\ 3 & 4 \\end{vmatrix}$.",
+    "opts": [
+      "$26$",
+      "$14$",
+      "$-26$",
+      "$20$"
+    ],
+    "a": 0,
+    "exp": "$\\Delta_2 = 5 \\cdot 4 - (-2) \\cdot 3 = 20 + 6 = 26$. Ловушка: потерять двойной минус и получить $20 - 6 = 14$.",
+    "type": "practice"
+  },
+  {
+    "id": 6,
+    "m": 1,
+    "q": "Как изменится определитель матрицы 3-го порядка, если все её элементы умножить на $2$?",
+    "opts": [
+      "Увеличится в $8$ раз",
+      "Увеличится в $2$ раза",
+      "Увеличится в $6$ раз",
+      "Не изменится"
+    ],
+    "a": 0,
+    "exp": "Множитель выносится из каждой из 3 строк отдельно: $\\det(2A) = 2^3 \\det A = 8\\det A$. Ловушка: вынести $2$ один раз или умножить $2 \\cdot 3 = 6$.",
+    "type": "trap"
+  },
+  {
+    "id": 7,
+    "m": 1,
+    "q": "Чему равно алгебраическое дополнение $A_{23}$ элемента $a_{23}$ определителя 3-го порядка?",
+    "opts": [
+      "$-M_{23}$",
+      "$M_{23}$",
+      "$(-1)^{2\\cdot 3} M_{23}$",
+      "$-a_{23} M_{23}$"
+    ],
+    "a": 0,
+    "exp": "По определению $A_{ij} = (-1)^{i+j}M_{ij}$. Сумма индексов $2+3 = 5$ нечётна, поэтому $A_{23} = -M_{23}$. Ловушка: умножить на сам элемент $a_{23}$.",
+    "type": "trap"
+  },
+  {
+    "id": 8,
+    "m": 1,
+    "q": "Чему равен определитель верхнетреугольной матрицы $\\begin{pmatrix} 2 & 5 & -1 \\\\ 0 & -3 & 4 \\\\ 0 & 0 & 5 \\end{pmatrix}$?",
+    "opts": [
+      "$-30$",
+      "$30$",
+      "$4$",
+      "$0$"
+    ],
+    "a": 0,
+    "exp": "Определитель треугольной матрицы равен произведению элементов главной диагонали: $2 \\cdot (-3) \\cdot 5 = -30$. Ловушка: потерять знак минус.",
+    "type": "practice"
+  },
+  {
+    "id": 9,
+    "m": 1,
+    "q": "Чему равна сумма произведений элементов первой строки определителя на алгебраические дополнения соответствующих элементов второй строки?",
+    "opts": [
+      "$0$",
+      "$\\Delta$",
+      "$-\\Delta$",
+      "$1$"
+    ],
+    "a": 0,
+    "exp": "По свойству 7 определителей, сумма произведений элементов любой строки на алгебраические дополнения другой строки всегда равна $0$ (фальшивое разложение).",
+    "type": "trap"
+  },
+  {
+    "id": 10,
+    "m": 1,
+    "q": "Как изменится определитель, если к первой строке прибавить вторую, умноженную на $5$?",
+    "opts": [
+      "Не изменится",
+      "Увеличится в $5$ раз",
+      "Изменит знак на противоположный",
+      "Увеличится на $5$"
+    ],
+    "a": 0,
+    "exp": "По свойству 8, прибавление к строке линейной комбинации других строк не меняет значение определителя.",
+    "type": "theory"
+  },
+  {
+    "id": 11,
+    "m": 1,
+    "q": "При каком условии квадратная матрица $A$ имеет обратную матрицу $A^{-1}$?",
+    "opts": [
+      "$\\det A \\neq 0$",
+      "$\\det A = 0$",
+      "$\\det A = 1$",
+      "$A = A^T$"
+    ],
+    "a": 0,
+    "exp": "Обратная матрица существует тогда и только тогда, когда матрица $A$ невырожденная, то есть $\\det A \\neq 0$.",
+    "type": "theory"
+  },
+  {
+    "id": 12,
+    "m": 1,
+    "q": "Чему равен $\\det(A^{-1})$, если $\\det A = 4$?",
+    "opts": [
+      "$\\frac{1}{4}$",
+      "$-4$",
+      "$4$",
+      "$-\\frac{1}{4}$"
+    ],
+    "a": 0,
+    "exp": "Так как $A \\cdot A^{-1} = E$, то $\\det A \\cdot \\det(A^{-1}) = \\det E = 1 \\Rightarrow \\det(A^{-1}) = \\frac{1}{\\det A} = \\frac{1}{4}$.",
+    "type": "practice"
+  },
+  {
+    "id": 13,
+    "m": 1,
+    "q": "Как записывается решение СЛАУ $AX = B$ матричным методом при $\\det A \\neq 0$?",
+    "opts": [
+      "$X = A^{-1}B$",
+      "$X = BA^{-1}$",
+      "$X = \\frac{B}{A}$",
+      "$X = AB^{-1}$"
+    ],
+    "a": 0,
+    "exp": "Умножаем уравнение $AX = B$ слева на $A^{-1}$: $A^{-1}AX = A^{-1}B \\Rightarrow X = A^{-1}B$. Ловушка: умножить справа ($BA^{-1}$), что некорректно из-за размерностей и некоммутативности.",
+    "type": "trap"
+  },
+  {
+    "id": 14,
+    "m": 1,
+    "q": "Что утверждает теорема Крамера, если главный определитель СЛАУ $\\Delta = 0$, а вспомогательный определитель $\\Delta_1 = 5$?",
+    "opts": [
+      "Система несовместна",
+      "Система имеет бесконечно много решений",
+      "Система имеет единственное решение $x_1 = 0$",
+      "Система имеет единственное решение $x_1 = 5$"
+    ],
+    "a": 0,
+    "exp": "Если $\\Delta = 0$ и хотя бы один $\\Delta_k \\neq 0$, система не имеет решений (несовместна).",
+    "type": "theory"
+  },
+  {
+    "id": 15,
+    "m": 1,
+    "q": "Найдите обратную матрицу для $A = \\begin{pmatrix} 1 & 2 \\\\ 3 & 7 \\end{pmatrix}$.",
+    "opts": [
+      "$\\begin{pmatrix} 7 & -2 \\\\ -3 & 1 \\end{pmatrix}$",
+      "$\\begin{pmatrix} 7 & -3 \\\\ -2 & 1 \\end{pmatrix}$",
+      "$\\begin{pmatrix} 1 & -2 \\\\ -3 & 7 \\end{pmatrix}$",
+      "$\\begin{pmatrix} -7 & 2 \\\\ 3 & -1 \\end{pmatrix}$"
+    ],
+    "a": 0,
+    "exp": "$\\Delta = 1\\cdot 7 - 2\\cdot 3 = 1$. Алгебраические дополнения: $A_{11}=7, A_{12}=-3, A_{21}=-2, A_{22}=1$. После транспонирования $C^T = \\begin{pmatrix} 7 & -2 \\\\ -3 & 1 \\end{pmatrix}$. Ловушка: забыть транспонировать союзную матрицу.",
+    "type": "practice"
+  },
+  {
+    "id": 16,
+    "m": 1,
+    "q": "Чему равен ранг матрицы $A = \\begin{pmatrix} 1 & 2 & 3 \\\\ 2 & 4 & 6 \\\\ 0 & 0 & 0 \\end{pmatrix}$?",
+    "opts": [
+      "$1$",
+      "$2$",
+      "$3$",
+      "$0$"
+    ],
+    "a": 0,
+    "exp": "Вторая строка пропорциональна первой ($S_2 = 2S_1$), третья нулевая. После приведения к ступенчатому виду остаётся 1 ненулевая строка, поэтому $r(A) = 1$.",
+    "type": "practice"
+  },
+  {
+    "id": 17,
+    "m": 1,
+    "q": "В каких пределах лежит ранг произвольной прямоугольной матрицы размерности $4 \\times 7$?",
+    "opts": [
+      "$0 \\le r(A) \\le 4$",
+      "$1 \\le r(A) \\le 7$",
+      "$0 \\le r(A) \\le 7$",
+      "$4 \\le r(A) \\le 7$"
+    ],
+    "a": 0,
+    "exp": "Для матрицы $m \\times n$ всегда $0 \\le r(A) \\le \\min(m, n)$. Здесь $\\min(4, 7) = 4$.",
+    "type": "theory"
+  },
+  {
+    "id": 18,
+    "m": 1,
+    "q": "Какое условие по теореме Кронекера–Капелли гарантирует, что СЛАУ с $n$ неизвестными имеет бесконечно много решений?",
+    "opts": [
+      "$r(A) = r(A|B) < n$",
+      "$r(A) = r(A|B) = n$",
+      "$r(A) < r(A|B)$",
+      "$r(A) > n$"
+    ],
+    "a": 0,
+    "exp": "Совместность требует $r(A) = r(A|B)$, а наличие свободных переменных (бесконечно много решений) возникает при $r(A) < n$.",
+    "type": "theory"
+  },
+  {
+    "id": 19,
+    "m": 1,
+    "q": "В системе из 5 уравнений с 4 неизвестными после приведения расширенной матрицы к ступенчатому виду получилось $r(A) = 2$ и $r(A|B) = 2$. Сколько свободных переменных имеет система?",
+    "opts": [
+      "$2$",
+      "$3$",
+      "$1$",
+      "$0$"
+    ],
+    "a": 0,
+    "exp": "Число свободных переменных равно разности числа неизвестных и ранга матрицы: $n - r(A) = 4 - 2 = 2$. Ловушка: вычитать ранг из числа уравнений ($5 - 2 = 3$).",
+    "type": "practice"
+  },
+  {
+    "id": 20,
+    "m": 1,
+    "q": "В чём состоит цель прямого хода метода Гаусса?",
+    "opts": [
+      "Привести расширенную матрицу $(A|B)$ к ступенчатому виду",
+      "Вычислить главный определитель системы",
+      "Найти обратную матрицу $A^{-1}$",
+      "Выразить свободные переменные через базисные"
+    ],
+    "a": 0,
+    "exp": "Прямой ход заключается в последовательном исключении переменных и приведении $(A|B)$ к ступенчатому виду; нахождение значений снизу вверх — это обратный ход.",
+    "type": "theory"
+  },
+  {
+    "id": 21,
+    "m": 1,
+    "q": "Какая однородная СЛАУ из $n$ уравнений с $n$ неизвестными имеет нетривиальные (ненулевые) решения?",
+    "opts": [
+      "Только та, у которой $\\det A = 0$",
+      "Любая однородная система",
+      "Только та, у которой $\\det A \\neq 0$",
+      "Однородная система не имеет ненулевых решений"
+    ],
+    "a": 0,
+    "exp": "При $\\det A \\neq 0$ единственным решением квадратной однородной системы является нулевое ($x_1 = \\dots = x_n = 0$). Ненулевые решения существуют тогда и только тогда, когда $\\det A = 0$.",
+    "type": "theory"
+  },
+  {
+    "id": 22,
+    "m": 1,
+    "q": "Какое преобразование НЕ относится к элементарным преобразованиям матрицы, сохраняющим её ранг?",
+    "opts": [
+      "Умножение строки на число $0$",
+      "Перестановка двух строк местами",
+      "Прибавление к строке другой строки, умноженной на $-3$",
+      "Транспонирование матрицы"
+    ],
+    "a": 0,
+    "exp": "Умножать строку можно только на ненулевое число $\\alpha \\neq 0$; умножение на $0$ обнуляет строку и может уменьшить ранг.",
+    "type": "trap"
+  },
+  {
+    "id": 23,
+    "m": 2,
+    "q": "Чему равна алгебраическая проекция вектора $\\vec{a}$ длины $6$ на ось $l$, если угол между ними равен $120^\\circ$?",
+    "opts": [
+      "$-3$",
+      "$3$",
+      "$-3\\sqrt{3}$",
+      "$3\\sqrt{3}$"
+    ],
+    "a": 0,
+    "exp": "$\\text{пр}_l \\vec{a} = |\\vec{a}|\\cos 120^\\circ = 6 \\cdot (-0{,}5) = -3$. Ловушка: забыть знак минус для тупого угла или перепутать косинус с синусом.",
+    "type": "practice"
+  },
+  {
+    "id": 24,
+    "m": 2,
+    "q": "Когда система векторов $\\vec{a}_1, \\vec{a}_2, \\dots, \\vec{a}_n$ называется линейно независимой?",
+    "opts": [
+      "Когда их линейная комбинация равна $\\vec{0}$ только при всех $k_i = 0$",
+      "Когда хотя бы один коэффициент $k_i \\neq 0$",
+      "Когда все векторы попарно перпендикулярны",
+      "Когда среди них нет нулевого вектора"
+    ],
+    "a": 0,
+    "exp": "По определению, $k_1\\vec{a}_1 + \\dots + k_n\\vec{a}_n = \\vec{0} \\Leftrightarrow k_1 = \\dots = k_n = 0$.",
+    "type": "theory"
+  },
+  {
+    "id": 25,
+    "m": 2,
+    "q": "Что образует базис в трёхмерном пространстве?",
+    "opts": [
+      "Упорядоченная тройка некомпланарных векторов",
+      "Любая тройка ненулевых векторов",
+      "Упорядоченная тройка компланарных векторов",
+      "Любая пара неколлинеарных векторов"
+    ],
+    "a": 0,
+    "exp": "Базис в пространстве — это упорядоченная тройка некомпланарных векторов, отложенных от одной точки.",
+    "type": "theory"
+  },
+  {
+    "id": 26,
+    "m": 2,
+    "q": "Даны точки $A(2; -1; 4)$ и $B(5; 3; -2)$. Найдите координаты вектора $\\overrightarrow{AB}$.",
+    "opts": [
+      "$\\{3; 4; -6\\}$",
+      "$\\{-3; -4; 6\\}$",
+      "$\\{7; 2; 2\\}$",
+      "$\\{3; 2; -6\\}$"
+    ],
+    "a": 0,
+    "exp": "Из координат конца вычитаем координаты начала: $\\overrightarrow{AB} = \\{5-2;\\; 3-(-1);\\; -2-4\\} = \\{3; 4; -6\\}$.",
+    "type": "practice"
+  },
+  {
+    "id": 27,
+    "m": 2,
+    "q": "Найдите орт (единичный вектор) вектора $\\vec{a} = \\{3; 0; -4\\}$.",
+    "opts": [
+      "$\\{0{,}6; 0; -0{,}8\\}$",
+      "$\\{3; 0; -4\\}$",
+      "$\\{0{,}3; 0; -0{,}4\\}$",
+      "$\\{0{,}6; 0; 0{,}8\\}$"
+    ],
+    "a": 0,
+    "exp": "Длина $|\\vec{a}| = \\sqrt{3^2 + 0^2 + (-4)^2} = 5$. Делим координаты на длину: $\\vec{e} = \\{3/5; 0; -4/5\\} = \\{0{,}6; 0; -0{,}8\\}$.",
+    "type": "practice"
+  },
+  {
+    "id": 28,
+    "m": 2,
+    "q": "Чему равна сумма квадратов направляющих косинусов любого ненулевого вектора $\\cos^2\\alpha + \\cos^2\\beta + \\cos^2\\gamma$?",
+    "opts": [
+      "$1$",
+      "$0$",
+      "$|\\vec{a}|^2$",
+      "$3$"
+    ],
+    "a": 0,
+    "exp": "Так как $\\vec{e} = \\{\\cos\\alpha, \\cos\\beta, \\cos\\gamma\\}$ — единичный вектор, $|\\vec{e}|^2 = \\cos^2\\alpha + \\cos^2\\beta + \\cos^2\\gamma = 1$.",
+    "type": "theory"
+  },
+  {
+    "id": 29,
+    "m": 2,
+    "q": "Точка $M$ делит отрезок $AB$ в отношении $\\lambda = 2$ (считая от $A$). Найдите $x_M$, если $x_A = 1$, $x_B = 7$.",
+    "opts": [
+      "$5$",
+      "$3$",
+      "$4$",
+      "$7{,}5$"
+    ],
+    "a": 0,
+    "exp": "$x_M = \\frac{x_A + \\lambda x_B}{1 + \\lambda} = \\frac{1 + 2 \\cdot 7}{1 + 2} = \\frac{15}{3} = 5$. Ловушка: подставить $\\lambda$ к $x_A$ вместо $x_B$ и получить $3$.",
+    "type": "practice"
+  },
+  {
+    "id": 30,
+    "m": 2,
+    "q": "При каком значении $\\lambda$ векторы $\\vec{a} = \\{2; -3; \\lambda\\}$ и $\\vec{b} = \\{4; -6; 10\\}$ коллинеарны?",
+    "opts": [
+      "$\\lambda = 5$",
+      "$\\lambda = 20$",
+      "$\\lambda = -5$",
+      "$\\lambda = 2$"
+    ],
+    "a": 0,
+    "exp": "Условие коллинеарности: $\\frac{2}{4} = \\frac{-3}{-6} = \\frac{\\lambda}{10} = \\frac{1}{2} \\Rightarrow \\lambda = 5$.",
+    "type": "practice"
+  },
+  {
+    "id": 31,
+    "m": 2,
+    "q": "При каком значении $k$ векторы $\\vec{a} = \\{2; k; -1\\}$ и $\\vec{b} = \\{3; -2; 4\\}$ ортогональны?",
+    "opts": [
+      "$k = 1$",
+      "$k = -1$",
+      "$k = 5$",
+      "$k = 0$"
+    ],
+    "a": 0,
+    "exp": "Условие ортогональности: $(\\vec{a}, \\vec{b}) = 2\\cdot 3 + k\\cdot(-2) + (-1)\\cdot 4 = 6 - 2k - 4 = 0 \\Rightarrow 2k = 2 \\Rightarrow k = 1$.",
+    "type": "practice"
+  },
+  {
+    "id": 32,
+    "m": 2,
+    "q": "Вычислите скалярное произведение $(\\vec{a}, \\vec{b})$, если $|\\vec{a}| = 4$, $|\\vec{b}| = 5$, а угол между ними $60^\\circ$.",
+    "opts": [
+      "$10$",
+      "$10\\sqrt{3}$",
+      "$20$",
+      "$5$"
+    ],
+    "a": 0,
+    "exp": "$(\\vec{a}, \\vec{b}) = |\\vec{a}||\\vec{b}|\\cos 60^\\circ = 4 \\cdot 5 \\cdot 0{,}5 = 10$.",
+    "type": "practice"
+  },
+  {
+    "id": 33,
+    "m": 2,
+    "q": "Каков механический смысл скалярного произведения $(\\vec{F}, \\vec{S})$?",
+    "opts": [
+      "Работа постоянной силы $\\vec{F}$ на перемещении $\\vec{S}$",
+      "Момент силы $\\vec{F}$ относительно точки приложения",
+      "Импульс силы за время движения",
+      "Мощность силы $\\vec{F}$"
+    ],
+    "a": 0,
+    "exp": "Работа постоянной силы на прямолинейном перемещении равна скалярному произведению вектора силы на вектор перемещения. Ловушка: момент силы — это векторное произведение.",
+    "type": "theory"
+  },
+  {
+    "id": 34,
+    "m": 2,
+    "q": "Чему равна $\\text{пр}_{\\vec{a}}\\vec{b}$, если $(\\vec{a}, \\vec{b}) = 12$, $|\\vec{a}| = 3$, $|\\vec{b}| = 5$?",
+    "opts": [
+      "$4$",
+      "$2{,}4$",
+      "$36$",
+      "$60$"
+    ],
+    "a": 0,
+    "exp": "Проекция вектора $\\vec{b}$ на вектор $\\vec{a}$ вычисляется делением скалярного произведения на модуль того вектора, НА который проецируем: $\\text{пр}_{\\vec{a}}\\vec{b} = \\frac{(\\vec{a}, \\vec{b})}{|\\vec{a}|} = \\frac{12}{3} = 4$. Ловушка: разделить на $|\\vec{b}|$ и получить $2{,}4$.",
+    "type": "practice"
+  },
+  {
+    "id": 35,
+    "m": 2,
+    "q": "Чему равен модуль векторного произведения $|[\\vec{a}, \\vec{b}]|$ геометрически?",
+    "opts": [
+      "Площади параллелограмма, построенного на $\\vec{a}$ и $\\vec{b}$",
+      "Площади треугольника, построенного на $\\vec{a}$ и $\\vec{b}$",
+      "Объёму параллелепипеда",
+      "Длине диагонали параллелограмма"
+    ],
+    "a": 0,
+    "exp": "$|[\\vec{a}, \\vec{b}]| = |\\vec{a}||\\vec{b}|\\sin\\varphi = S_{\\text{парал}}$. Площадь треугольника равна половине этого модуля.",
+    "type": "theory"
+  },
+  {
+    "id": 36,
+    "m": 2,
+    "q": "Чему равно векторное произведение $[\\vec{j}, \\vec{i}]$ базисных ортов правой декартовой СК?",
+    "opts": [
+      "$-\\vec{k}$",
+      "$\\vec{k}$",
+      "$\\vec{0}$",
+      "$1$"
+    ],
+    "a": 0,
+    "exp": "В правой тройке $[\\vec{i}, \\vec{j}] = \\vec{k}$, а при перестановке сомножителей знак меняется: $[\\vec{j}, \\vec{i}] = -\\vec{k}$.",
+    "type": "trap"
+  },
+  {
+    "id": 37,
+    "m": 2,
+    "q": "Найдите векторное произведение $[\\vec{a}, \\vec{b}]$ для $\\vec{a} = \\{1; 0; 2\\}$ и $\\vec{b} = \\{0; 3; 1\\}$.",
+    "opts": [
+      "$\\{-6; -1; 3\\}$",
+      "$\\{-6; 1; 3\\}$",
+      "$\\{6; -1; -3\\}$",
+      "$\\{0; 0; 2\\}$"
+    ],
+    "a": 0,
+    "exp": "Раскладываем определитель: $\\vec{i}(0\\cdot 1 - 2\\cdot 3) - \\vec{j}(1\\cdot 1 - 2\\cdot 0) + \\vec{k}(1\\cdot 3 - 0\\cdot 0) = -6\\vec{i} - 1\\vec{j} + 3\\vec{k}$. Ловушка: забыть знак минус перед $\\vec{j}$.",
+    "type": "practice"
+  },
+  {
+    "id": 38,
+    "m": 2,
+    "q": "Какое условие является необходимым и достаточным для коллинеарности двух векторов $\\vec{a}$ и $\\vec{b}$?",
+    "opts": [
+      "$[\\vec{a}, \\vec{b}] = \\vec{0}$",
+      "$(\\vec{a}, \\vec{b}) = 0$",
+      "$(\\vec{a}, \\vec{b}) = 1$",
+      "$|[\\vec{a}, \\vec{b}]| = 1$"
+    ],
+    "a": 0,
+    "exp": "Векторы коллинеарны тогда и только тогда, когда их векторное произведение равно нулевому вектору (т.к. $\\sin 0 = \\sin\\pi = 0$).",
+    "type": "theory"
+  },
+  {
+    "id": 39,
+    "m": 2,
+    "q": "Каково условие компланарности трёх векторов $\\vec{a}, \\vec{b}, \\vec{c}$?",
+    "opts": [
+      "$(\\vec{a}, \\vec{b}, \\vec{c}) = 0$",
+      "$[\\vec{a}, \\vec{b}] = \\vec{c}$",
+      "$(\\vec{a}, \\vec{b}) + (\\vec{b}, \\vec{c}) = 0$",
+      "$(\\vec{a}, \\vec{b}, \\vec{c}) = 1$"
+    ],
+    "a": 0,
+    "exp": "Три вектора компланарны тогда и только тогда, когда объём построенного на них параллелепипеда равен нулю, то есть $(\\vec{a}, \\vec{b}, \\vec{c}) = 0$.",
+    "type": "theory"
+  },
+  {
+    "id": 40,
+    "m": 2,
+    "q": "Как изменится смешанное произведение $(\\vec{a}, \\vec{b}, \\vec{c})$ при циклической перестановке $(\\vec{b}, \\vec{c}, \\vec{a})$?",
+    "opts": [
+      "Не изменится",
+      "Изменит знак на противоположный",
+      "Умножится на $-1$ дважды и станет нулём",
+      "Зависит от ориентации тройки"
+    ],
+    "a": 0,
+    "exp": "При круговой (циклической) перестановке векторов смешанное произведение сохраняет величину и знак: $(\\vec{a}, \\vec{b}, \\vec{c}) = (\\vec{b}, \\vec{c}, \\vec{a}) = (\\vec{c}, \\vec{a}, \\vec{b})$.",
+    "type": "theory"
+  },
+  {
+    "id": 41,
+    "m": 2,
+    "q": "Объём параллелепипеда, построенного на векторах $\\overrightarrow{AB}, \\overrightarrow{AC}, \\overrightarrow{AD}$, равен $18$. Чему равен объём треугольной пирамиды $ABCD$?",
+    "opts": [
+      "$3$",
+      "$6$",
+      "$9$",
+      "$18$"
+    ],
+    "a": 0,
+    "exp": "Объём треугольной пирамиды составляет $\\frac{1}{6}$ объёма параллелепипеда: $V_{\\text{пир}} = \\frac{18}{6} = 3$. Ловушка: разделить на $2$ или $3$.",
+    "type": "practice"
+  },
+  {
+    "id": 42,
+    "m": 2,
+    "q": "Что означает неравенство $(\\vec{a}, \\vec{b}, \\vec{c}) < 0$ для трёх некомпланарных векторов?",
+    "opts": [
+      "Векторы образуют левую тройку",
+      "Векторы образуют правую тройку",
+      "Углы между всеми векторами тупые",
+      "Векторы линейно зависимы"
+    ],
+    "a": 0,
+    "exp": "Знак смешанного произведения определяет ориентацию тройки: $> 0$ — правая тройка, $< 0$ — левая тройка.",
+    "type": "theory"
+  },
+  {
+    "id": 43,
+    "m": 3,
+    "q": "Каков вектор нормали плоскости $3x - 2y + 5z - 7 = 0$?",
+    "opts": [
+      "$\\{3; -2; 5\\}$",
+      "$\\{3; 2; 5\\}$",
+      "$\\{3; -2; -7\\}$",
+      "$\\{-2; 5; -7\\}$"
+    ],
+    "a": 0,
+    "exp": "В общем уравнении $Ax + By + Cz + D = 0$ коэффициенты $A, B, C$ при $x, y, z$ являются координатами вектора нормали $\\vec{n} = \\{3; -2; 5\\}$.",
+    "type": "practice"
+  },
+  {
+    "id": 44,
+    "m": 3,
+    "q": "Как расположена плоскость $2y - 5z + 10 = 0$ относительно координатных осей?",
+    "opts": [
+      "Параллельна оси $Ox$",
+      "Проходит через ось $Ox$",
+      "Перпендикулярна оси $Ox$",
+      "Параллельна плоскости $Oyz$"
+    ],
+    "a": 0,
+    "exp": "Коэффициент $A = 0$ при $D \\neq 0$, значит $\\vec{n} = \\{0; 2; -5\\} \\perp \\vec{i}$, и плоскость параллельна оси $Ox$ (не проходит через неё, т.к. $D \\neq 0$).",
+    "type": "trap"
+  },
+  {
+    "id": 45,
+    "m": 3,
+    "q": "Какие отрезки отсекает на осях $Ox, Oy, Oz$ плоскость $2x + 3y + 4z - 12 = 0$?",
+    "opts": [
+      "$a = 6, b = 4, c = 3$",
+      "$a = 2, b = 3, c = 4$",
+      "$a = -6, b = -4, c = -3$",
+      "$a = 12, b = 12, c = 12$"
+    ],
+    "a": 0,
+    "exp": "Переносим $-12$ вправо и делим на $12$: $\\frac{x}{6} + \\frac{y}{4} + \\frac{z}{3} = 1 \\Rightarrow a=6, b=4, c=3$.",
+    "type": "practice"
+  },
+  {
+    "id": 46,
+    "m": 3,
+    "q": "Какое условие лежит в основе вывода уравнения плоскости, проходящей через три заданные точки $M_1, M_2, M_3$?",
+    "opts": [
+      "Компланарность векторов $\\overrightarrow{M_1M}, \\overrightarrow{M_1M_2}, \\overrightarrow{M_1M_3}$",
+      "Коллинеарность векторов $\\overrightarrow{M_1M_2}$ и $\\overrightarrow{M_1M_3}$",
+      "Ортогональность векторов $\\overrightarrow{M_1M_2}$ и $\\overrightarrow{M_1M_3}$",
+      "Равенство длин $\\overrightarrow{M_1M_2}$ и $\\overrightarrow{M_1M_3}$"
+    ],
+    "a": 0,
+    "exp": "Текущая точка $M(x,y,z)$ лежит в одной плоскости с $M_1, M_2, M_3$ тогда и только тогда, когда векторы $\\overrightarrow{M_1M}, \\overrightarrow{M_1M_2}, \\overrightarrow{M_1M_3}$ компланарны (их смешанное произведение равно 0).",
+    "type": "theory"
+  },
+  {
+    "id": 47,
+    "m": 3,
+    "q": "Как выбирается знак нормирующего множителя $\\mu = \\pm \\frac{1}{\\sqrt{A^2+B^2+C^2}}$ при приведении $Ax+By+Cz+D=0$ к нормальному виду?",
+    "opts": [
+      "Противоположным знаку $D$",
+      "Совпадающим со знаком $D$",
+      "Совпадающим со знаком $A$",
+      "Всегда со знаком плюс"
+    ],
+    "a": 0,
+    "exp": "Знак $\\mu$ выбирается противоположным знаку свободного члена $D$, чтобы в нормальном уравнении $x\\cos\\alpha + y\\cos\\beta + z\\cos\\gamma - p = 0$ величина $p$ была положительной.",
+    "type": "trap"
+  },
+  {
+    "id": 48,
+    "m": 3,
+    "q": "Найдите расстояние от точки $M_1(1; -2; 3)$ до плоскости $2x - 2y + z - 6 = 0$.",
+    "opts": [
+      "$1$",
+      "$3$",
+      "$\\frac{1}{3}$",
+      "$9$"
+    ],
+    "a": 0,
+    "exp": "$d = \\frac{|2\\cdot 1 - 2\\cdot(-2) + 1\\cdot 3 - 6|}{\\sqrt{2^2 + (-2)^2 + 1^2}} = \\frac{|2 + 4 + 3 - 6|}{\\sqrt{9}} = \\frac{3}{3} = 1$.",
+    "type": "practice"
+  },
+  {
+    "id": 49,
+    "m": 3,
+    "q": "При каком условии две плоскости $A_1x+B_1y+C_1z+D_1=0$ и $A_2x+B_2y+C_2z+D_2=0$ перпендикулярны?",
+    "opts": [
+      "$A_1A_2 + B_1B_2 + C_1C_2 = 0$",
+      "$\\frac{A_1}{A_2} = \\frac{B_1}{B_2} = \\frac{C_1}{C_2}$",
+      "$A_1A_2 + B_1B_2 + C_1C_2 + D_1D_2 = 0$",
+      "$D_1 = D_2 = 0$"
+    ],
+    "a": 0,
+    "exp": "Плоскости перпендикулярны тогда и только тогда, когда ортогональны их векторы нормали: $(\\vec{n}_1, \\vec{n}_2) = A_1A_2 + B_1B_2 + C_1C_2 = 0$.",
+    "type": "theory"
+  },
+  {
+    "id": 50,
+    "m": 3,
+    "q": "Найдите расстояние между параллельными плоскостями $x + 2y - 2z + 4 = 0$ и $x + 2y - 2z - 5 = 0$.",
+    "opts": [
+      "$3$",
+      "$1$",
+      "$9$",
+      "$\\frac{1}{3}$"
+    ],
+    "a": 0,
+    "exp": "$d = \\frac{|D_1 - D_2|}{\\sqrt{A^2 + B^2 + C^2}} = \\frac{|4 - (-5)|}{\\sqrt{1 + 4 + 4}} = \\frac{9}{3} = 3$. Ловушка: сложить $4 + (-5)$ вместо вычитания.",
+    "type": "practice"
+  },
+  {
+    "id": 51,
+    "m": 3,
+    "q": "Какая точка и какой направляющий вектор задают прямую $\\frac{x - 1}{2} = \\frac{y + 3}{-1} = \\frac{z}{4}$?",
+    "opts": [
+      "$M_0(1; -3; 0),\\; \\vec{S} = \\{2; -1; 4\\}$",
+      "$M_0(-1; 3; 0),\\; \\vec{S} = \\{2; -1; 4\\}$",
+      "$M_0(2; -1; 4),\\; \\vec{S} = \\{1; -3; 0\\}$",
+      "$M_0(1; 3; 0),\\; \\vec{S} = \\{2; -1; 4\\}$"
+    ],
+    "a": 0,
+    "exp": "В каноническом уравнении $\\frac{x-x_0}{m} = \\frac{y-y_0}{n} = \\frac{z-z_0}{p}$ координаты точки берутся с противоположным знаком к числителю: $x_0=1, y_0=-3, z_0=0$, а знаменатели задают $\\vec{S} = \\{2; -1; 4\\}$.",
+    "type": "practice"
+  },
+  {
+    "id": 52,
+    "m": 3,
+    "q": "Как найти направляющий вектор прямой, заданной общими уравнениями (пересечением плоскостей с нормалями $\\vec{n}_1$ и $\\vec{n}_2$)?",
+    "opts": [
+      "$\\vec{S} = [\\vec{n}_1, \\vec{n}_2]$",
+      "$\\vec{S} = \\vec{n}_1 + \\vec{n}_2$",
+      "$\\vec{S} = (\\vec{n}_1, \\vec{n}_2)$",
+      "$\\vec{S} = \\vec{n}_1 - \\vec{n}_2$"
+    ],
+    "a": 0,
+    "exp": "Линия пересечения плоскостей перпендикулярна обеим нормалям $\\vec{n}_1$ и $\\vec{n}_2$, поэтому её направляющий вектор параллелен их векторному произведению $[\\vec{n}_1, \\vec{n}_2]$.",
+    "type": "theory"
+  },
+  {
+    "id": 53,
+    "m": 3,
+    "q": "Какая формула задаёт расстояние от точки $M_1$ до прямой в пространстве, проходящей через $M_0$ с направляющим вектором $\\vec{S}$?",
+    "opts": [
+      "$d = \\frac{|[\\vec{S}, \\overrightarrow{M_0M_1}]|}{|\\vec{S}|}$",
+      "$d = \\frac{|(\\vec{S}, \\overrightarrow{M_0M_1})|}{|\\vec{S}|}$",
+      "$d = \\frac{|[\\vec{S}, \\overrightarrow{M_0M_1}]|}{|\\overrightarrow{M_0M_1}|}$",
+      "$d = |[\\vec{S}, \\overrightarrow{M_0M_1}]|$"
+    ],
+    "a": 0,
+    "exp": "Расстояние равно высоте параллелограмма, построенного на векторах $\\vec{S}$ и $\\overrightarrow{M_0M_1}$, то есть площади $|[\\vec{S}, \\overrightarrow{M_0M_1}]|$, делённой на длину основания $|\\vec{S}|$.",
+    "type": "theory"
+  },
+  {
+    "id": 54,
+    "m": 3,
+    "q": "Что описывает уравнение $\\alpha(A_1x+B_1y+C_1z+D_1) + \\beta(A_2x+B_2y+C_2z+D_2) = 0$?",
+    "opts": [
+      "Пучок плоскостей, проходящих через линию пересечения двух данных плоскостей",
+      "Прямую пересечения двух плоскостей",
+      "Плоскость, перпендикулярную обеим данным плоскостям",
+      "Биссектрисную плоскость двугранного угла"
+    ],
+    "a": 0,
+    "exp": "При любых $\\alpha, \\beta$ (не равных нулю одновременно) это линейное уравнение задаёт плоскость, проходящую через прямую пересечения исходных плоскостей (пучок плоскостей).",
+    "type": "theory"
+  },
+  {
+    "id": 55,
+    "m": 3,
+    "q": "По какой формуле вычисляется угол $\\varphi$ между прямой с направляющим вектором $\\vec{S}$ и плоскостью с нормалью $\\vec{n}$?",
+    "opts": [
+      "$\\sin\\varphi = \\frac{|(\\vec{n}, \\vec{S})|}{|\\vec{n}||\\vec{S}|}$",
+      "$\\cos\\varphi = \\frac{|(\\vec{n}, \\vec{S})|}{|\\vec{n}||\\vec{S}|}$",
+      "$\\operatorname{tg}\\varphi = \\frac{|(\\vec{n}, \\vec{S})|}{|\\vec{n}||\\vec{S}|}$",
+      "$\\sin\\varphi = \\frac{|[\\vec{n}, \\vec{S}]|}{|\\vec{n}||\\vec{S}|}$"
+    ],
+    "a": 0,
+    "exp": "Угол $\\varphi$ между прямой и плоскостью дополняет до $90^\\circ$ угол между $\\vec{S}$ и $\\vec{n}$, поэтому $\\cos(90^\\circ - \\varphi) = \\sin\\varphi = \\frac{|(\\vec{n}, \\vec{S})|}{|\\vec{n}||\\vec{S}|}$. Ловушка: написать $\\cos\\varphi$ вместо $\\sin\\varphi$.",
+    "type": "trap"
+  },
+  {
+    "id": 56,
+    "m": 3,
+    "q": "Какое условие означает, что прямая $\\vec{S} = \\{m, n, p\\}$ параллельна плоскости $Ax + By + Cz + D = 0$?",
+    "opts": [
+      "$Am + Bn + Cp = 0$",
+      "$\\frac{A}{m} = \\frac{B}{n} = \\frac{C}{p}$",
+      "$Am + Bn + Cp + D = 0$",
+      "$A + B + C = m + n + p$"
+    ],
+    "a": 0,
+    "exp": "Если прямая параллельна плоскости, её направляющий вектор $\\vec{S}$ перпендикулярен нормали $\\vec{n}$, следовательно, их скалярное произведение равно нулю: $Am + Bn + Cp = 0$. Ловушка: перепутать с условием перпендикулярности прямой и плоскости.",
+    "type": "trap"
+  },
+  {
+    "id": 57,
+    "m": 3,
+    "q": "Найдите точку пересечения прямой $x = 2t + 1$, $y = -t$, $z = t + 2$ с плоскостью $x + y + z - 5 = 0$.",
+    "opts": [
+      "$(3; -1; 3)$",
+      "$(1; 0; 2)$",
+      "$(5; -2; 4)$",
+      "$(2; -1; 3)$"
+    ],
+    "a": 0,
+    "exp": "Подставляем в уравнение плоскости: $(2t + 1) + (-t) + (t + 2) - 5 = 0 \\Rightarrow 2t - 2 = 0 \\Rightarrow t = 1$. Подставляя $t = 1$, получаем $x = 3, y = -1, z = 3$.",
+    "type": "practice"
+  },
+  {
+    "id": 58,
+    "m": 3,
+    "q": "Какое условие означает, что две прямые $l_1(M_1, \\vec{S}_1)$ и $l_2(M_2, \\vec{S}_2)$ в пространстве скрещиваются?",
+    "opts": [
+      "$(\\overrightarrow{M_1M_2}, \\vec{S}_1, \\vec{S}_2) \\neq 0$",
+      "$(\\overrightarrow{M_1M_2}, \\vec{S}_1, \\vec{S}_2) = 0$",
+      "$[\\vec{S}_1, \\vec{S}_2] = \\vec{0}$",
+      "$(\\vec{S}_1, \\vec{S}_2) = 0$"
+    ],
+    "a": 0,
+    "exp": "Прямые скрещиваются, если они не лежат в одной плоскости, то есть векторы $\\overrightarrow{M_1M_2}, \\vec{S}_1, \\vec{S}_2$ некомпланарны и их смешанное произведение отлично от нуля.",
+    "type": "theory"
+  },
+  {
+    "id": 59,
+    "m": 3,
+    "q": "По какой формуле вычисляется расстояние между двумя скрещивающимися прямыми $l_1(M_1, \\vec{S}_1)$ и $l_2(M_2, \\vec{S}_2)$?",
+    "opts": [
+      "$d = \\frac{|(\\overrightarrow{M_1M_2}, \\vec{S}_1, \\vec{S}_2)|}{|[\\vec{S}_1, \\vec{S}_2]|}$",
+      "$d = \\frac{|(\\overrightarrow{M_1M_2}, \\vec{S}_1, \\vec{S}_2)|}{|\\vec{S}_1| \\cdot |\\vec{S}_2|}$",
+      "$d = \\frac{|[\\vec{S}_1, \\vec{S}_2]|}{|\\overrightarrow{M_1M_2}|}$",
+      "$d = |(\\overrightarrow{M_1M_2}, \\vec{S}_1, \\vec{S}_2)|$"
+    ],
+    "a": 0,
+    "exp": "Расстояние равно высоте параллелепипеда, построенного на векторах $\\overrightarrow{M_1M_2}, \\vec{S}_1, \\vec{S}_2$, то есть его объёму, делённому на площадь основания $|[\\vec{S}_1, \\vec{S}_2]|$.",
+    "type": "theory"
+  },
+  {
+    "id": 60,
+    "m": 3,
+    "q": "В каноническом уравнении эллипса $\\frac{x^2}{a^2} + \\frac{y^2}{b^2} = 1$ ($a > b$) как связаны полуоси $a, b$ и фокусное расстояние $c$?",
+    "opts": [
+      "$b^2 = a^2 - c^2$",
+      "$b^2 = a^2 + c^2$",
+      "$a^2 = b^2 - c^2$",
+      "$c = a - b$"
+    ],
+    "a": 0,
+    "exp": "Для эллипса большая полуось $a$ больше половины расстояния между фокусами $c$, и при выводе канонического уравнения вводится обозначение $b^2 = a^2 - c^2$. Ловушка: перепутать с гиперболой, где $b^2 = c^2 - a^2$.",
+    "type": "theory"
+  },
+  {
+    "id": 61,
+    "m": 3,
+    "q": "Чему равен эксцентриситет эллипса $\\frac{x^2}{25} + \\frac{y^2}{16} = 1$?",
+    "opts": [
+      "$0{,}6$",
+      "$0{,}8$",
+      "$\\frac{4}{5}$",
+      "$\\frac{5}{3}$"
+    ],
+    "a": 0,
+    "exp": "Здесь $a^2 = 25 \\Rightarrow a = 5$, $b^2 = 16 \\Rightarrow b = 4$. Тогда $c = \\sqrt{a^2 - b^2} = \\sqrt{25 - 16} = 3$, и $\\varepsilon = \\frac{c}{a} = \\frac{3}{5} = 0{,}6$. Ловушка: взять $\\frac{b}{a} = 0{,}8$.",
+    "type": "practice"
+  },
+  {
+    "id": 62,
+    "m": 3,
+    "q": "В каком диапазоне лежит эксцентриситет $\\varepsilon$ эллипса (не являющегося окружностью)?",
+    "opts": [
+      "$0 < \\varepsilon < 1$",
+      "$\\varepsilon > 1$",
+      "$\\varepsilon = 1$",
+      "$\\varepsilon < 0$"
+    ],
+    "a": 0,
+    "exp": "У окружности $c = 0 \\Rightarrow \\varepsilon = 0$, у эллипса $0 < \\varepsilon < 1$, у параболы $\\varepsilon = 1$, у гиперболы $\\varepsilon > 1$.",
+    "type": "theory"
+  },
+  {
+    "id": 63,
+    "m": 3,
+    "q": "Какое геометрическое определение задаёт эллипс?",
+    "opts": [
+      "ГМТ, сумма расстояний от которых до двух фокусов постоянна ($2a > 2c$)",
+      "ГМТ, разность расстояний от которых до двух фокусов постоянна",
+      "ГМТ, равноудалённых от фокуса и директрисы",
+      "ГМТ, отношение расстояний до фокусов равно $2a$"
+    ],
+    "a": 0,
+    "exp": "Эллипс — геометрическое место точек плоскости, для которых сумма расстояний до двух фокусов есть величина постоянная $2a > 2c$.",
+    "type": "theory"
+  },
+  {
+    "id": 64,
+    "m": 3,
+    "q": "В каноническом уравнении гиперболы $\\frac{x^2}{a^2} - \\frac{y^2}{b^2} = 1$ как связаны $a, b$ и $c$?",
+    "opts": [
+      "$c^2 = a^2 + b^2$",
+      "$a^2 = b^2 + c^2$",
+      "$b^2 = a^2 - c^2$",
+      "$c = a + b$"
+    ],
+    "a": 0,
+    "exp": "Для гиперболы $c > a$, и при выводе уравнения вводится $b^2 = c^2 - a^2$, откуда $c^2 = a^2 + b^2$.",
+    "type": "theory"
+  },
+  {
+    "id": 65,
+    "m": 3,
+    "q": "Запишите уравнения асимптот гиперболы $\\frac{x^2}{9} - \\frac{y^2}{4} = 1$.",
+    "opts": [
+      "$y = \\pm \\frac{2}{3}x$",
+      "$y = \\pm \\frac{3}{2}x$",
+      "$y = \\pm \\frac{4}{9}x$",
+      "$y = \\pm \\frac{9}{4}x$"
+    ],
+    "a": 0,
+    "exp": "Асимптоты гиперболы задаются формулой $y = \\pm \\frac{b}{a}x$. При $a = 3, b = 2$ получаем $y = \\pm \\frac{2}{3}x$. Ловушка: перевернуть дробь и написать $\\frac{a}{b}$.",
+    "type": "practice"
+  },
+  {
+    "id": 66,
+    "m": 3,
+    "q": "Чему равен эксцентриситет гиперболы $\\frac{x^2}{9} - \\frac{y^2}{16} = 1$?",
+    "opts": [
+      "$\\frac{5}{3}$",
+      "$\\frac{5}{4}$",
+      "$\\frac{4}{3}$",
+      "$\\frac{3}{5}$"
+    ],
+    "a": 0,
+    "exp": "$a = 3, b = 4 \\Rightarrow c = \\sqrt{a^2 + b^2} = \\sqrt{9 + 16} = 5$. Тогда $\\varepsilon = \\frac{c}{a} = \\frac{5}{3} > 1$.",
+    "type": "practice"
+  },
+  {
+    "id": 67,
+    "m": 3,
+    "q": "Каковы координаты фокуса и уравнение директрисы параболы $y^2 = 8x$?",
+    "opts": [
+      "$F(2; 0),\\; x = -2$",
+      "$F(4; 0),\\; x = -4$",
+      "$F(0; 2),\\; y = -2$",
+      "$F(8; 0),\\; x = -8$"
+    ],
+    "a": 0,
+    "exp": "Сравниваем $y^2 = 8x$ с каноническим $y^2 = 2px$: $2p = 8 \\Rightarrow p = 4$. Фокус $F(p/2; 0) = F(2; 0)$, директриса $x = -p/2 = -2$. Ловушка: забыть разделить $p$ на $2$.",
+    "type": "practice"
+  },
+  {
+    "id": 68,
+    "m": 3,
+    "q": "В чём состоит оптическое свойство параболы?",
+    "opts": [
+      "Лучи, исходящие из фокуса, после отражения идут параллельно оси параболы",
+      "Лучи из фокуса собираются во втором фокусе",
+      "Лучи, параллельные оси, отражаются в бесконечность",
+      "Любой луч отражается перпендикулярно директрисе"
+    ],
+    "a": 0,
+    "exp": "Любой луч света из фокуса параболы после отражения становится параллельным её оптической (фокальной) оси, и наоборот.",
+    "type": "theory"
+  },
+  {
+    "id": 69,
+    "m": 3,
+    "q": "Какое уравнение задаёт эллипс со смещёнными полуосями, вытянутый вдоль оси $Oy$?",
+    "opts": [
+      "$\\frac{x^2}{a^2} + \\frac{y^2}{b^2} = 1$ при $b > a$",
+      "$\\frac{x^2}{a^2} - \\frac{y^2}{b^2} = 1$ при $b > a$",
+      "$\\frac{x^2}{a^2} + \\frac{y^2}{b^2} = -1$",
+      "$y^2 = 2px$"
+    ],
+    "a": 0,
+    "exp": "При $b > a$ большая ось эллипса расположена на оси $Oy$, а фокусы имеют координаты $(0; \\pm c)$, где $c^2 = b^2 - a^2$.",
+    "type": "trap"
+  },
+  {
+    "id": 70,
+    "m": 3,
+    "q": "В чём состоит оптическое свойство эллипса?",
+    "opts": [
+      "Лучи из одного фокуса после отражения проходят через второй фокус",
+      "Лучи из фокуса идут параллельно большой оси",
+      "Лучи отражаются так, будто выходят из второго фокуса",
+      "Лучи фокусируются в центре эллипса"
+    ],
+    "a": 0,
+    "exp": "Лучи света, исходящие из одного фокуса эллипса, после зеркального отражения от кривой проходят через второй фокус.",
+    "type": "theory"
+  },
+  {
+    "id": 71,
+    "m": 3,
+    "q": "Как найти точку пересечения двух пересекающихся прямых в пространстве, заданных параметрически?",
+    "opts": [
+      "Приравнять $x, y, z$ с разными параметрами $t$ и $\\tau$ и решить систему",
+      "Подставить один и тот же параметр $t$ в оба уравнения и приравнять",
+      "Найти векторное произведение их направляющих векторов",
+      "Найти смешанное произведение $(\\overrightarrow{M_1M_2}, \\vec{S}_1, \\vec{S}_2)$"
+    ],
+    "a": 0,
+    "exp": "Каждая прямая параметризуется своим независимым параметром ($t$ и $\\tau$). Приравнивая координаты $x(t)=x(\\tau), y(t)=y(\\tau), z(t)=z(\\tau)$, находят $t$ и $\\tau$, а затем координаты точки. Ловушка: использовать одну и ту же букву $t$ для обеих прямых.",
+    "type": "trap"
+  },
+  {
+    "id": 72,
+    "m": 3,
+    "q": "Каково геометрическое значение числа $p > 0$ в нормальном уравнении плоскости $x\\cos\\alpha + y\\cos\\beta + z\\cos\\gamma - p = 0$?",
+    "opts": [
+      "Расстояние от начала координат до плоскости",
+      "Длина вектора нормали плоскости",
+      "Отрезок, отсекаемый плоскостью на оси $Oz$",
+      "Угол наклона плоскости к оси $Ox$"
+    ],
+    "a": 0,
+    "exp": "В нормальном уравнении плоскости параметр $p > 0$ численно равен расстоянию от начала координат $O(0;0;0)$ до этой плоскости.",
+    "type": "theory"
+  },
+  {
+    "id": 73,
+    "m": 4,
+    "q": "Какая последовательность $\\{x_n\\}$ называется бесконечно малой?",
+    "opts": [
+      "$\\forall \\varepsilon > 0\\; \\exists N(\\varepsilon)\\; \\forall n > N: |x_n| < \\varepsilon$",
+      "$\\forall M > 0\\; \\exists N(M)\\; \\forall n > N: |x_n| > M$",
+      "$\\exists M > 0\\; \\forall n \\in \\mathbb{N}: |x_n| \\le M$",
+      "$\\forall n \\in \\mathbb{N}: x_{n+1} < x_n$"
+    ],
+    "a": 0,
+    "exp": "По определению, для любого сколь угодно малого $\\varepsilon > 0$ все члены последовательности, начиная с некоторого номера $N(\\varepsilon)$, по модулю меньше $\\varepsilon$.",
+    "type": "theory"
+  },
+  {
+    "id": 74,
+    "m": 4,
+    "q": "Если $\\{\\alpha_n\\}$ ($\\alpha_n \\neq 0$) — бесконечно малая последовательность, то чем является $\\{\\frac{1}{\\alpha_n}\\}$?",
+    "opts": [
+      "Бесконечно большой последовательностью",
+      "Бесконечно малой последовательностью",
+      "Сходящейся к $1$ последовательностью",
+      "Ограниченной последовательностью"
+    ],
+    "a": 0,
+    "exp": "По теореме о связи б.м. и б.б. последовательностей, величина, обратная бесконечно малой (при $\\alpha_n \\neq 0$), является бесконечно большой.",
+    "type": "theory"
+  },
+  {
+    "id": 75,
+    "m": 4,
+    "q": "Что утверждает признак Вейерштрасса о сходимости числовой последовательности?",
+    "opts": [
+      "Всякая монотонная и ограниченная последовательность сходится",
+      "Всякая ограниченная последовательность сходится",
+      "Всякая монотонная последовательность сходится",
+      "Всякая сходящаяся последовательность монотонна"
+    ],
+    "a": 0,
+    "exp": "Для сходимости по признаку Вейерштрасса необходимы оба условия одновременно: монотонность и ограниченность. Ловушка: последовательность $(-1)^n$ ограничена, но не сходится.",
+    "type": "theory"
+  },
+  {
+    "id": 76,
+    "m": 4,
+    "q": "Чему равен предел числовой последовательности $x_n = \\left(1 + \\frac{1}{n}\\right)^n$ при $n \\to \\infty$?",
+    "opts": [
+      "$e$",
+      "$1$",
+      "$\\infty$",
+      "$0$"
+    ],
+    "a": 0,
+    "exp": "Последовательность возрастает и ограничена сверху ($2 \\le x_n < 3$), её предел по определению равен числу $e \\approx 2{,}71828\\dots$. Ловушка: подставить $n=\\infty$ внутрь скобки и получить $1^\\infty = 1$.",
+    "type": "trap"
+  },
+  {
+    "id": 77,
+    "m": 4,
+    "q": "Верно ли, что если $x_n < y_n$ для всех $n$ и оба предела существуют, то $\\lim x_n < \\lim y_n$?",
+    "opts": [
+      "Нет, гарантируется только нестрогое неравенство $\\lim x_n \\le \\lim y_n$",
+      "Да, знак строгого неравенства всегда сохраняется",
+      "Нет, пределы всегда равны между собой",
+      "Верно только для положительных последовательностей"
+    ],
+    "a": 0,
+    "exp": "При предельном переходе знак строгого неравенства может превратиться в равенство (пример: $1 - \\frac{2}{n} < 1 + \\frac{3}{n}$, но оба предела равны $1$).",
+    "type": "trap"
+  },
+  {
+    "id": 78,
+    "m": 4,
+    "q": "Какое неравенство эквивалентно $|x| > a$ при $a > 0$?",
+    "opts": [
+      "$x < -a$ или $x > a$",
+      "$-a < x < a$",
+      "$x > a$",
+      "$-a \\le x \\le a$"
+    ],
+    "a": 0,
+    "exp": "Модуль числа больше $a > 0$, если само число лежит левее $-a$ или правее $a$: $x < -a \\lor x > a$.",
+    "type": "theory"
+  },
+  {
+    "id": 79,
+    "m": 4,
+    "q": "Какая функция называется нечётной?",
+    "opts": [
+      "$f(-x) = -f(x)$ на симметричной области определения",
+      "$f(-x) = f(x)$ на симметричной области определения",
+      "$f(x + T) = f(x)$",
+      "$f(-x) = \\frac{1}{f(x)}$"
+    ],
+    "a": 0,
+    "exp": "Нечётная функция меняет знак при смене знака аргумента ($f(-x) = -f(x)$), её график симметричен относительно начала координат.",
+    "type": "theory"
+  },
+  {
+    "id": 80,
+    "m": 4,
+    "q": "Найдите область определения функции $y = \\arcsin\\left(\\lg\\frac{x}{10}\\right)$.",
+    "opts": [
+      "$x \\in [1; 100]$",
+      "$x \\in [-1; 1]$",
+      "$x \\in (0; +\\infty)$",
+      "$x \\in [0{,}1; 10]$"
+    ],
+    "a": 0,
+    "exp": "Аргумент арксинуса должен принадлежать $[-1; 1]$: $-1 \\le \\lg\\frac{x}{10} \\le 1 \\Leftrightarrow 0{,}1 \\le \\frac{x}{10} \\le 10 \\Leftrightarrow 1 \\le x \\le 100$.",
+    "type": "practice"
+  },
+  {
+    "id": 81,
+    "m": 4,
+    "q": "К какому классу функций относится $y = \\ln x + \\cos x$?",
+    "opts": [
+      "Трансцендентная",
+      "Иррациональная",
+      "Дробно-рациональная",
+      "Алгебраический многочлен"
+    ],
+    "a": 0,
+    "exp": "Элементарная функция, не являющаяся рациональной или иррациональной (содержащая логарифмы, тригонометрию, показательные функции), называется трансцендентной.",
+    "type": "theory"
+  },
+  {
+    "id": 82,
+    "m": 4,
+    "q": "Какое условие необходимо и достаточно для существования конечного предела $\\lim_{x \\to a} f(x) = b$?",
+    "opts": [
+      "$f(a - 0) = f(a + 0) = b$",
+      "Функция должна быть определена в точке $x = a$ и $f(a) = b$",
+      "$f(a - 0)$ и $f(a + 0)$ существуют и конечны",
+      "$f(a - 0) = -f(a + 0)$"
+    ],
+    "a": 0,
+    "exp": "Предел функции в точке существует тогда и только тогда, когда левосторонний и правосторонний пределы существуют и равны друг другу. Сама точка $x=a$ может быть выколота.",
+    "type": "theory"
+  },
+  {
+    "id": 83,
+    "m": 4,
+    "q": "Найдите правосторонний предел $\\lim_{x \\to 1+0} \\operatorname{arctg}\\frac{2}{1 - x}$.",
+    "opts": [
+      "$-\\frac{\\pi}{2}$",
+      "$+\\frac{\\pi}{2}$",
+      "$0$",
+      "$\\pi$"
+    ],
+    "a": 0,
+    "exp": "При $x \\to 1+0$ знаменатель $1 - x \\to -0$, дробь $\\frac{2}{1 - x} \\to -\\infty$, а $\\operatorname{arctg}(-\\infty) = -\\frac{\\pi}{2}$. Ловушка: не учесть знак знаменателя при $x > 1$.",
+    "type": "practice"
+  },
+  {
+    "id": 84,
+    "m": 4,
+    "q": "Какое из следующих выражений НЕ является неопределённостью?",
+    "opts": [
+      "$\\infty + \\infty$",
+      "$\\infty - \\infty$",
+      "$0 \\cdot \\infty$",
+      "$1^\\infty$"
+    ],
+    "a": 0,
+    "exp": "Сумма двух бесконечно больших величин одного знака даёт определённый результат $\\infty$. Неопределённостями являются $\\frac{0}{0}, \\frac{\\infty}{\\infty}, 0\\cdot\\infty, \\infty-\\infty, 1^\\infty, 0^0, \\infty^0$.",
+    "type": "trap"
+  },
+  {
+    "id": 85,
+    "m": 4,
+    "q": "Вычислите предел $\\lim_{x \\to 0} \\frac{\\sin 5x}{2x}$.",
+    "opts": [
+      "$\\frac{5}{2}$",
+      "$1$",
+      "$\\frac{2}{5}$",
+      "$0$"
+    ],
+    "a": 0,
+    "exp": "Используем первый замечательный предел: $\\lim_{x\\to 0} \\frac{\\sin 5x}{5x} \\cdot \\frac{5}{2} = 1 \\cdot \\frac{5}{2} = \\frac{5}{2}$.",
+    "type": "practice"
+  },
+  {
+    "id": 86,
+    "m": 4,
+    "q": "Вычислите предел $\\lim_{x \\to 0} \\frac{1 - \\cos x}{x^2}$.",
+    "opts": [
+      "$\\frac{1}{2}$",
+      "$1$",
+      "$0$",
+      "$2$"
+    ],
+    "a": 0,
+    "exp": "Из следствия первого замечательного предела (или эквивалентности $1 - \\cos x \\sim \\frac{x^2}{2}$) получаем $\\lim_{x\\to 0} \\frac{x^2/2}{x^2} = \\frac{1}{2}$.",
+    "type": "practice"
+  },
+  {
+    "id": 87,
+    "m": 4,
+    "q": "Вычислите предел $\\lim_{x \\to \\infty} \\left(1 + \\frac{3}{x}\\right)^{2x}$.",
+    "opts": [
+      "$e^6$",
+      "$e^3$",
+      "$e^2$",
+      "$1$"
+    ],
+    "a": 0,
+    "exp": "Приводим ко второму замечательному пределу: $\\lim_{x\\to\\infty} \\left[\\left(1 + \\frac{3}{x}\\right)^{\\frac{x}{3}}\\right]^6 = e^6$. Ловушка: забыть умножить показатели и получить $e^3$ или $e^2$.",
+    "type": "practice"
+  },
+  {
+    "id": 88,
+    "m": 4,
+    "q": "Чему равен вспомогательный предел $\\lim_{x \\to 0} \\frac{a^x - 1}{x}$ ($a > 0, a \\neq 1$)?",
+    "opts": [
+      "$\\ln a$",
+      "$\\frac{1}{\\ln a}$",
+      "$1$",
+      "$a$"
+    ],
+    "a": 0,
+    "exp": "Это стандартный вспомогательный предел: $\\lim_{x\\to 0} \\frac{a^x - 1}{x} = \\ln a$. Ловушка: перепутать с логарифмическим пределом $\\lim_{x\\to 0}\\frac{\\log_a(1+x)}{x} = \\frac{1}{\\ln a}$.",
+    "type": "theory"
+  },
+  {
+    "id": 89,
+    "m": 4,
+    "q": "Чему равен предел $\\lim_{x \\to 0} \\frac{\\sqrt[4]{1 + 2x} - 1}{x}$?",
+    "opts": [
+      "$\\frac{1}{2}$",
+      "$\\frac{1}{4}$",
+      "$2$",
+      "$\\frac{1}{8}$"
+    ],
+    "a": 0,
+    "exp": "Применяем $(1 + \\alpha)^m - 1 \\sim m\\alpha$: $(1 + 2x)^{1/4} - 1 \\sim \\frac{1}{4} \\cdot 2x = \\frac{x}{2}$. Деля на $x$, получаем $\\frac{1}{2}$.",
+    "type": "practice"
+  },
+  {
+    "id": 90,
+    "m": 4,
+    "q": "Пусть $\\alpha(x)$ и $\\beta(x)$ — б.м. при $x \\to x_0$, причём $\\lim_{x \\to x_0} \\frac{\\alpha(x)}{\\beta(x)} = 0$. Что это означает?",
+    "opts": [
+      "$\\alpha(x)$ — б.м. более высокого порядка малости, чем $\\beta(x)$",
+      "$\\beta(x)$ — б.м. более высокого порядка малости, чем $\\alpha(x)$",
+      "$\\alpha(x)$ и $\\beta(x)$ эквивалентны",
+      "$\\alpha(x)$ и $\\beta(x)$ одного порядка малости"
+    ],
+    "a": 0,
+    "exp": "Если предел отношения $\\frac{\\alpha}{\\beta}$ равен нулю, числитель $\\alpha(x)$ стремится к нулю быстрее знаменателя, то есть имеет более высокий порядок малости.",
+    "type": "theory"
+  },
+  {
+    "id": 91,
+    "m": 4,
+    "q": "Вычислите предел $\\lim_{x \\to 0} \\frac{\\sqrt[5]{1 - 3x} - 1}{\\arcsin 2x}$ с помощью эквивалентных б.м.",
+    "opts": [
+      "$-\\frac{3}{10}$",
+      "$\\frac{3}{10}$",
+      "$-\\frac{3}{2}$",
+      "$-\\frac{6}{5}$"
+    ],
+    "a": 0,
+    "exp": "Числитель $\\sim \\frac{1}{5}(-3x) = -\\frac{3}{5}x$, знаменатель $\\sim 2x$. Отношение равно $\\frac{-3x/5}{2x} = -\\frac{3}{10}$.",
+    "type": "practice"
+  },
+  {
+    "id": 92,
+    "m": 4,
+    "q": "Какое условие определяет непрерывность функции $f(x)$ в точке $x_0$ на языке приращений?",
+    "opts": [
+      "$\\lim_{\\Delta x \\to 0} \\Delta f(x_0) = 0$",
+      "$\\lim_{\\Delta x \\to 0} \\frac{\\Delta f(x_0)}{\\Delta x} = 0$",
+      "$\\Delta f(x_0) = \\Delta x$",
+      "$\\lim_{x \\to 0} f(x) = f(x_0)$"
+    ],
+    "a": 0,
+    "exp": "Функция непрерывна в точке $x_0$, если бесконечно малому приращению аргумента $\\Delta x \\to 0$ соответствует бесконечно малое приращение функции $\\Delta f(x_0) \\to 0$.",
+    "type": "theory"
+  },
+  {
+    "id": 93,
+    "m": 4,
+    "q": "Какого рода разрыв имеет функция $f(x) = \\frac{\\sin x}{x}$ в точке $x = 0$?",
+    "opts": [
+      "Устранимый разрыв",
+      "Разрыв 1-го рода (конечный скачок)",
+      "Разрыв 2-го рода",
+      "Функция непрерывна в точке $x = 0$"
+    ],
+    "a": 0,
+    "exp": "В точке $x = 0$ функция не определена, но оба односторонних предела существуют и равны $1$. Это устранимый разрыв (устраняется доопределением $f(0) = 1$).",
+    "type": "practice"
+  },
+  {
+    "id": 94,
+    "m": 4,
+    "q": "Какого рода разрыв имеет функция $f(x) = \\operatorname{arctg}\\frac{1}{x}$ в точке $x = 0$?",
+    "opts": [
+      "Разрыв 1-го рода (конечный скачок)",
+      "Устранимый разрыв",
+      "Разрыв 2-го рода",
+      "Функция непрерывна в точке $x = 0$"
+    ],
+    "a": 0,
+    "exp": "Слева $\\lim_{x\\to -0}\\operatorname{arctg}\\frac{1}{x} = -\\frac{\\pi}{2}$, справа $\\lim_{x\\to +0}\\operatorname{arctg}\\frac{1}{x} = +\\frac{\\pi}{2}$. Оба предела конечны, но не равны — разрыв 1-го рода (скачок равен $\\pi$).",
+    "type": "practice"
+  },
+  {
+    "id": 95,
+    "m": 4,
+    "q": "Какого рода разрыв имеет функция $f(x) = \\cos\\frac{\\pi}{x}$ в точке $x = 0$?",
+    "opts": [
+      "Разрыв 2-го рода",
+      "Разрыв 1-го рода",
+      "Устранимый разрыв",
+      "Функция непрерывна"
+    ],
+    "a": 0,
+    "exp": "При $x \\to 0$ функция бесконечно много раз колеблется между $-1$ и $1$, односторонние пределы не существуют — это разрыв 2-го рода.",
+    "type": "practice"
+  },
+  {
+    "id": 96,
+    "m": 4,
+    "q": "Что утверждает теорема о сохранении знака непрерывной функции?",
+    "opts": [
+      "Если $f(x)$ непрерывна в $x_0$ и $f(x_0) \\neq 0$, то она сохраняет знак $f(x_0)$ в некоторой $\\delta$-окрестности $x_0$",
+      "Непрерывная на $[a;b]$ функция не меняет знак на всём отрезке",
+      "Если $f(x) > 0$ в окрестности $x_0$, то $f(x_0) > 0$",
+      "Функция сохраняет знак только при монотонности"
+    ],
+    "a": 0,
+    "exp": "Локальное свойство непрерывности: если $f(x_0) \\neq 0$, то найдётся малая $\\delta$-окрестность $(x_0 - \\delta; x_0 + \\delta)$, где знак $f(x)$ совпадает со знаком $f(x_0)$.",
+    "type": "theory"
+  },
+  {
+    "id": 97,
+    "m": 4,
+    "q": "Какое условие требуется в I теореме Больцано–Коши для существования корня $f(c) = 0$ внутри $(a; b)$?",
+    "opts": [
+      "$f(x)$ непрерывна на $[a; b]$ и $f(a) \\cdot f(b) < 0$",
+      "$f(x)$ монотонна на $[a; b]$ и $f(a) \\cdot f(b) > 0$",
+      "$f(x)$ определена на $(a; b)$ и $f(a) = f(b)$",
+      "$f(x)$ ограничена на $[a; b]$"
+    ],
+    "a": 0,
+    "exp": "Если непрерывная на отрезке $[a; b]$ функция принимает на его концах значения разных знаков ($f(a)\\cdot f(b) < 0$), то график хотя бы один раз пересечёт ось $Ox$ внутри $(a; b)$.",
+    "type": "theory"
+  },
+  {
+    "id": 98,
+    "m": 4,
+    "q": "Что утверждает II теорема Больцано–Коши (о промежуточных значениях)?",
+    "opts": [
+      "Непрерывная на $[a; b]$ функция принимает любое значение $C$ между $f(a)$ и $f(b)$",
+      "Непрерывная на $[a; b]$ функция достигает максимума и минимума",
+      "Непрерывная на $[a; b]$ функция ограничена",
+      "Образом интервала всегда является отрезок"
+    ],
+    "a": 0,
+    "exp": "Непрерывная функция при переходе от одного значения к другому принимает все промежуточные значения без скачков.",
+    "type": "theory"
+  },
+  {
+    "id": 99,
+    "m": 4,
+    "q": "Что утверждает I теорема Вейерштрасса?",
+    "opts": [
+      "Непрерывная на отрезке $[a; b]$ функция ограничена на нём",
+      "Непрерывная на интервале $(a; b)$ функция ограничена на нём",
+      "Непрерывная на $[a; b]$ функция монотонна",
+      "Ограниченная на $[a; b]$ функция непрерывна"
+    ],
+    "a": 0,
+    "exp": "I теорема Вейерштрасса: всякая функция, непрерывная на замкнутом отрезке $[a; b]$, ограничена на нём. Ловушка: на открытом интервале $(a; b)$ теорема неверна (пример: $y = 1/x$ на $(0; 1)$).",
+    "type": "theory"
+  },
+  {
+    "id": 100,
+    "m": 4,
+    "q": "Что утверждает II теорема Вейерштрасса?",
+    "opts": [
+      "Непрерывная на отрезке $[a; b]$ функция достигает на нём свои наименьшее и наибольшее значения",
+      "Непрерывная на интервале $(a; b)$ функция достигает наибольшего значения",
+      "Всякая ограниченная на $[a; b]$ функция достигает максимума",
+      "Непрерывная функция имеет единственный экстремум на $[a; b]$"
+    ],
+    "a": 0,
+    "exp": "II теорема Вейерштрасса гарантирует существование точек $c_1, c_2 \\in [a; b]$ таких, что $f(c_1) = M$ (максимум) и $f(c_2) = m$ (минимум) функции на отрезке.",
+    "type": "theory"
+  },
+  {
+    "id": 101,
+    "m": 1,
+    "type": "trap",
+    "q": "Дана матрица $A = \\begin{pmatrix} 1 & 2 \\\\ 3 & 4 \\end{pmatrix}$ и многочлен $P(x) = x^2 - 5x - 2$. Как правильно записать $P(A)$ и чему он равен?",
+    "opts": [
+      "$P(A) = A^2 - 5A - 2E = O$",
+      "$P(A) = A^2 - 5A - 2 = \\begin{pmatrix} 0 & -2 \\\\ -2 & 0 \\end{pmatrix}$",
+      "$P(A) = A^2 - 5A - 2E = 2E$",
+      "Подставить матрицу в многочлен со свободным членом нельзя"
+    ],
+    "a": 0,
+    "exp": "Свободный член многочлена умножается на единичную матрицу $E$: $A^2 = \\begin{pmatrix} 7 & 10 \\\\ 15 & 22 \\end{pmatrix}$, $5A = \\begin{pmatrix} 5 & 10 \\\\ 15 & 20 \\end{pmatrix}$, $2E = \\begin{pmatrix} 2 & 0 \\\\ 0 & 2 \\end{pmatrix}$, разность равна нулевой матрице $O$. Ловушка: вычитать число $2$ из каждого элемента матрицы."
+  },
+  {
+    "id": 102,
+    "m": 1,
+    "type": "trap",
+    "q": "Верно ли, что если произведение двух квадратных матриц $A \\cdot B = O$, то хотя бы одна из них обязательно нулевая?",
+    "opts": [
+      "Нет: например, $\\begin{pmatrix} 1 & 0 \\\\ 0 & 0 \\end{pmatrix} \\begin{pmatrix} 0 & 0 \\\\ 0 & -1 \\end{pmatrix} = O$",
+      "Да, по аналогии с произведением вещественных чисел",
+      "Да, если обе матрицы квадратные одного порядка",
+      "Нет, но только для прямоугольных матриц"
+    ],
+    "a": 0,
+    "exp": "У матриц существуют «делители нуля»: произведение двух ненулевых вырожденных матриц может давать нулевую матрицу $O$. Ловушка: переносить свойства вещественных чисел на матрицы."
+  },
+  {
+    "id": 103,
+    "m": 1,
+    "type": "practice",
+    "q": "При каком значении параметра $a$ система $\\begin{cases} x_1 + x_2 + x_3 = 1, \\\\ 2x_1 + 2x_2 + 2x_3 = 2, \\\\ x_1 + x_2 + x_3 = a \\end{cases}$ имеет бесконечно много решений?",
+    "opts": [
+      "При $a = 1$",
+      "При любом $a \\neq 1$",
+      "При $a = 0$",
+      "Система несовместна при всех $a$"
+    ],
+    "a": 0,
+    "exp": "Второе уравнение пропорционально первому. При $a = 1$ все три уравнения сводятся к одному $x_1 + x_2 + x_3 = 1$ (бесконечно много решений), а при $a \\neq 1$ первое и третье уравнения противоречат друг другу ($1 = a$) — решений нет."
+  },
+  {
+    "id": 104,
+    "m": 1,
+    "type": "trap",
+    "q": "Однородная СЛАУ состоит из $3$ уравнений с $5$ неизвестными. Что можно сказать о её решениях без вычислений?",
+    "opts": [
+      "Она всегда имеет бесконечно много ненулевых решений",
+      "Она может оказаться несовместной",
+      "Она имеет только нулевое решение",
+      "Нужно сначала вычислить главный определитель"
+    ],
+    "a": 0,
+    "exp": "Однородная система всегда совместна ($x_1 = \\dots = x_5 = 0$ — решение). Так как ранг $r(A) \\le 3 < 5$, число свободных переменных не меньше $2$, значит всегда есть бесконечно много ненулевых решений."
+  },
+  {
+    "id": 105,
+    "m": 1,
+    "type": "practice",
+    "q": "Даны квадратные матрицы $A$ и $B$ одного порядка, причём $\\det A = 3$, $\\det B = -2$. Найдите $\\det(A^T \\cdot B \\cdot A^{-1})$.",
+    "opts": [
+      "$-2$",
+      "$-6$",
+      "$2$",
+      "$-18$"
+    ],
+    "a": 0,
+    "exp": "По свойствам определителей: $\\det(A^T B A^{-1}) = \\det(A^T) \\cdot \\det B \\cdot \\det(A^{-1}) = 3 \\cdot (-2) \\cdot \\frac{1}{3} = -2$."
+  },
+  {
+    "id": 106,
+    "m": 1,
+    "type": "practice",
+    "q": "После элементарных преобразований расширенная матрица СЛАУ с $3$ переменными приняла вид $\\begin{pmatrix} 1 & 2 & 0 & | & 3 \\\\ 0 & 1 & 2 & | & 5 \\\\ 0 & 0 & 0 & | & 2 \\end{pmatrix}$. Сколько решений имеет система?",
+    "opts": [
+      "Ни одного (система несовместна)",
+      "Бесконечно много решений",
+      "Единственное решение",
+      "Два решения"
+    ],
+    "a": 0,
+    "exp": "Последняя строка соответствует противоречивому уравнению $0 \\cdot x_1 + 0 \\cdot x_2 + 0 \\cdot x_3 = 2$. Здесь $r(A) = 2 < r(A|B) = 3$, поэтому по теореме Кронекера–Капелли система несовместна."
+  },
+  {
+    "id": 107,
+    "m": 1,
+    "type": "trap",
+    "q": "В определителе 3-го порядка переставили 1-ю и 3-ю строки, а затем 2-й и 3-й столбцы. Как изменился знак определителя?",
+    "opts": [
+      "Знак не изменился",
+      "Определитель изменил знак на противоположный",
+      "Определитель стал равен нулю",
+      "Определитель удвоился"
+    ],
+    "a": 0,
+    "exp": "Каждая перестановка двух строк или двух столбцов умножает определитель на $(-1)$. Две перестановки дают $(-1) \\cdot (-1) = +1$, знак сохраняется."
+  },
+  {
+    "id": 108,
+    "m": 1,
+    "type": "practice",
+    "q": "Найдите ранг матрицы $\\begin{pmatrix} 1 & 2 & 3 & 4 \\\\ 5 & 6 & 7 & 8 \\\\ 9 & 10 & 11 & 12 \\end{pmatrix}$.",
+    "opts": [
+      "$2$",
+      "$3$",
+      "$1$",
+      "$4$"
+    ],
+    "a": 0,
+    "exp": "Вычитаем $5S_1$ из $S_2$ и $9S_1$ из $S_3$: получаем строки $(0, -4, -8, -12)$ и $(0, -8, -16, -24)$, которые пропорциональны. После обнуления третьей строки остаётся 2 ненулевые строки, значит $r = 2$."
+  },
+  {
+    "id": 109,
+    "m": 2,
+    "type": "practice",
+    "q": "Вычислите $(2\\vec{a} + \\vec{b}) \\cdot (\\vec{a} - \\vec{b})$, если $|\\vec{a}| = 2$, $|\\vec{b}| = 3$, а угол между $\\vec{a}$ и $\\vec{b}$ равен $60^\\circ$.",
+    "opts": [
+      "$-4$",
+      "$4$",
+      "$-1$",
+      "$-7$"
+    ],
+    "a": 0,
+    "exp": "Раскрываем скобки: $2|\\vec{a}|^2 - (\\vec{a}, \\vec{b}) - |\\vec{b}|^2 = 2 \\cdot 4 - 2 \\cdot 3 \\cdot \\frac{1}{2} - 9 = 8 - 3 - 9 = -4$. Ловушка: забыть, что $(\\vec{a}, \\vec{b}) = |\\vec{a}||\\vec{b}|\\cos 60^\\circ$."
+  },
+  {
+    "id": 110,
+    "m": 2,
+    "type": "trap",
+    "q": "При каком значении $\\lambda$ векторы $\\vec{a} = \\{1; 1; \\lambda\\}$, $\\vec{b} = \\{1; 1; \\lambda+1\\}$ и $\\vec{c} = \\{1; -1; \\lambda\\}$ компланарны?",
+    "opts": [
+      "Ни при каком значении $\\lambda$",
+      "При $\\lambda = 0$",
+      "При $\\lambda = -1$",
+      "При любом $\\lambda \\in \\mathbb{R}$"
+    ],
+    "a": 0,
+    "exp": "Вычисляем смешанное произведение: вычитая 1-ю строку из 2-й, получаем строку $(0, 0, 1)$, и определитель равен $1 \\cdot (-1)^{2+3}\\begin{vmatrix} 1 & 1 \\\\ 1 & -1 \\end{vmatrix} = 2 \\neq 0$ для всех $\\lambda$."
+  },
+  {
+    "id": 111,
+    "m": 2,
+    "type": "trap",
+    "q": "Найдите площадь треугольника, построенного на векторах $\\vec{a} = \\{2; 0; 0\\}$ и $\\vec{b} = \\{0; 3; 4\\}$.",
+    "opts": [
+      "$5$",
+      "$10$",
+      "$6$",
+      "$20$"
+    ],
+    "a": 0,
+    "exp": "$[\\vec{a}, \\vec{b}] = \\{0; -8; 6\\}$, его модуль равен $\\sqrt{64 + 36} = 10$ (площадь параллелограмма). Площадь треугольника вдвое меньше: $S_{\\Delta} = \\frac{10}{2} = 5$. Ловушка: забыть разделить на $2$."
+  },
+  {
+    "id": 112,
+    "m": 2,
+    "type": "practice",
+    "q": "При каком значении $\\lambda$ векторы $\\vec{a} = \\{1; 0; \\lambda\\}$ и $\\vec{b} = \\{3; 0; 5\\}$ коллинеарны?",
+    "opts": [
+      "$\\lambda = \\frac{5}{3}$",
+      "$\\lambda = 15$",
+      "Не коллинеарны ни при каком $\\lambda$, так как $y_2 = 0$",
+      "$\\lambda = \\frac{3}{5}$"
+    ],
+    "a": 0,
+    "exp": "Если координата $y_2 = 0$, то для коллинеарности должно выполняться $y_1 = 0$ (здесь так и есть). Из пропорции $\\frac{1}{3} = \\frac{\\lambda}{5}$ получаем $\\lambda = \\frac{5}{3}$. Ловушка: испугаться нуля в знаменателе."
+  },
+  {
+    "id": 113,
+    "m": 2,
+    "type": "trap",
+    "q": "Даны два ненулевых вектора $\\vec{a}$ и $\\vec{b}$, для которых $|\\vec{a} + \\vec{b}| = |\\vec{a} - \\vec{b}|$. Как расположены эти векторы?",
+    "opts": [
+      "Взаимно перпендикулярны ($\\vec{a} \\perp \\vec{b}$)",
+      "Коллинеарны и сонаправлены",
+      "Коллинеарны и противоположно направлены",
+      "Равны по длине, угол произвольный"
+    ],
+    "a": 0,
+    "exp": "Возводя в квадрат: $\\vec{a}^2 + 2(\\vec{a},\\vec{b}) + \\vec{b}^2 = \\vec{a}^2 - 2(\\vec{a},\\vec{b}) + \\vec{b}^2 \\Rightarrow 4(\\vec{a},\\vec{b}) = 0 \\Rightarrow \\vec{a} \\perp \\vec{b}$ (диагонали прямоугольника равны)."
+  },
+  {
+    "id": 114,
+    "m": 2,
+    "type": "practice",
+    "q": "Найдите длину вектора $\\overrightarrow{AB}$, если $A(1; -2; 3)$ и $B(4; 2; 3)$.",
+    "opts": [
+      "$5$",
+      "$7$",
+      "$\\sqrt{34}$",
+      "$25$"
+    ],
+    "a": 0,
+    "exp": "$\\overrightarrow{AB} = \\{4-1;\\; 2-(-2);\\; 3-3\\} = \\{3; 4; 0\\}$. Длина $|\\overrightarrow{AB}| = \\sqrt{3^2 + 4^2 + 0^2} = 5$."
+  },
+  {
+    "id": 115,
+    "m": 3,
+    "type": "practice",
+    "q": "Найдите проекцию точки $P(3; 1; -6)$ на плоскость $2x - y + 5z - 5 = 0$.",
+    "opts": [
+      "$(5; 0; -1)$",
+      "$(1; 2; -11)$",
+      "$(3; 1; -6)$",
+      "$(4; 0; -3)$"
+    ],
+    "a": 0,
+    "exp": "Проводим прямую через $P$ параллельно нормали $\\vec{n}=\\{2; -1; 5\\}$: $x=2t+3, y=-t+1, z=5t-6$. Подставляем в плоскость: $2(2t+3)-(-t+1)+5(5t-6)-5=0 \\Rightarrow 30t=30 \\Rightarrow t=1$. Получаем $P_1(5; 0; -1)$."
+  },
+  {
+    "id": 116,
+    "m": 3,
+    "type": "practice",
+    "q": "На плоскости задана прямая $y = 3x - 2$. Чему равен угловой коэффициент $k$ прямой, перпендикулярной ей?",
+    "opts": [
+      "$k = -\\frac{1}{3}$",
+      "$k = 3$",
+      "$k = -3$",
+      "$k = \\frac{1}{3}$"
+    ],
+    "a": 0,
+    "exp": "Условие перпендикулярности прямых на плоскости: $k_1 \\cdot k_2 = -1 \\Rightarrow k_2 = -\\frac{1}{3}$. Ловушка: просто поменять знак на $-3$."
+  },
+  {
+    "id": 117,
+    "m": 3,
+    "type": "trap",
+    "q": "Как расположены плоскости $2x - 4y + 6z - 8 = 0$ и $-x + 2y - 3z + 4 = 0$?",
+    "opts": [
+      "Совпадают",
+      "Параллельны и не совпадают",
+      "Перпендикулярны",
+      "Пересекаются под углом $45^\\circ$"
+    ],
+    "a": 0,
+    "exp": "Проверяем отношения всех четырёх коэффициентов: $\\frac{2}{-1} = \\frac{-4}{2} = \\frac{6}{-3} = \\frac{-8}{4} = -2$. Так как совпадает и отношение свободных членов, плоскости совпадают. Ловушка: проверить только $A, B, C$ и ответить «параллельны»."
+  },
+  {
+    "id": 118,
+    "m": 3,
+    "type": "trap",
+    "q": "Какое расположение имеет прямая в пространстве, заданная уравнением $\\frac{x - 1}{0} = \\frac{y + 2}{1} = \\frac{z}{0}$?",
+    "opts": [
+      "Проходит через $M_0(1; -2; 0)$ параллельно оси $Oy$",
+      "Запись математически некорректна из-за деления на ноль",
+      "Проходит через начало координат параллельно плоскости $Oxz$",
+      "Лежит в плоскости $y = -2$"
+    ],
+    "a": 0,
+    "exp": "В каноническом уравнении прямой нули в знаменателях означают нулевые координаты направляющего вектора: $\\vec{S} = \\{0; 1; 0\\} = \\vec{j} \\Rightarrow l \\parallel Oy$."
+  },
+  {
+    "id": 119,
+    "m": 3,
+    "type": "practice",
+    "q": "На плоскости прямая отсекает на оси $Ox$ отрезок $a = 4$, а на оси $Oy$ — отрезок $b = -2$. Какое уравнение её задаёт?",
+    "opts": [
+      "$\\frac{x}{4} - \\frac{y}{2} = 1$",
+      "$4x - 2y = 1$",
+      "$\\frac{x}{4} + \\frac{y}{2} = 1$",
+      "$y = 4x - 2$"
+    ],
+    "a": 0,
+    "exp": "Уравнение прямой на плоскости в отрезках: $\\frac{x}{a} + \\frac{y}{b} = 1$. Подставляя $a = 4, b = -2$, получаем $\\frac{x}{4} - \\frac{y}{2} = 1$."
+  },
+  {
+    "id": 120,
+    "m": 3,
+    "type": "trap",
+    "q": "Прямая $l_1$ имеет направляющий вектор $\\vec{S}_1 = \\{1; -2; 3\\}$, а плоскость $\\alpha$ — нормаль $\\vec{n} = \\{2; -4; 6\\}$. Как расположены $l_1$ и $\\alpha$?",
+    "opts": [
+      "Прямая перпендикулярна плоскости ($l_1 \\perp \\alpha$)",
+      "Прямая параллельна плоскости ($l_1 \\parallel \\alpha$)",
+      "Прямая лежит в плоскости",
+      "Угол между ними равен $45^\\circ$"
+    ],
+    "a": 0,
+    "exp": "Векторы $\\vec{S}_1$ и $\\vec{n}$ коллинеарны ($\\vec{n} = 2\\vec{S}_1$). Поскольку нормаль перпендикулярна плоскости, параллельный ей направляющий вектор прямой также перпендикулярен плоскости. Ловушка: увидеть параллельность векторов и выбрать «прямая параллельна плоскости»."
+  },
+  {
+    "id": 121,
+    "m": 4,
+    "type": "trap",
+    "q": "Функция $f(x) = \\frac{1}{x}$ непрерывна в каждой точке интервала $(0; 1)$, но не ограничена на нём. Почему это не противоречит I теореме Вейерштрасса?",
+    "opts": [
+      "Теорема Вейерштрасса требует непрерывности на замкнутом отрезке $[a; b]$",
+      "Функция $f(x) = \\frac{1}{x}$ не является элементарной",
+      "Теорема Вейерштрасса применима только к ограниченным функциям",
+      "На интервале $(0; 1)$ функция не монотонна"
+    ],
+    "a": 0,
+    "exp": "Контрпример к I теореме Вейерштрасса: если заменить отрезок $[a; b]$ на открытый интервал $(a; b)$, непрерывная функция может быть неограниченной."
+  },
+  {
+    "id": 122,
+    "m": 4,
+    "type": "trap",
+    "q": "Функция $f(x) = \\begin{cases} -1, & x < 0 \\\\ 1, & x \\ge 0 \\end{cases}$ принимает на концах отрезка $[-1; 1]$ значения разных знаков, но нигде не равна $0$. Почему не работает I теорема Больцано–Коши?",
+    "opts": [
+      "Нарушено условие непрерывности: в точке $x = 0$ имеется разрыв 1-го рода",
+      "Отрезок $[-1; 1]$ симметричен относительно нуля",
+      "Нарушено условие ограниченности функции на отрезке",
+      "Функция постоянна на каждом участке"
+    ],
+    "a": 0,
+    "exp": "Контрпример к I теореме Больцано–Коши: функция «перепрыгивает» через ось $Ox$ из-за разрыва 1-го рода в $x = 0$, поэтому корня $f(c) = 0$ нет."
+  },
+  {
+    "id": 123,
+    "m": 4,
+    "type": "practice",
+    "q": "На каком из отрезков гарантированно существует корень уравнения $x^{2024} + 3x^2 - 3 = 0$ по I теореме Больцано–Коши?",
+    "opts": [
+      "$[0; 1]$",
+      "$[1; 2]$",
+      "$[2; 3]$",
+      "$[-0{,}5; 0{,}5]$"
+    ],
+    "a": 0,
+    "exp": "Многочлен $f(x) = x^{2024} + 3x^2 - 3$ непрерывен всюду. Вычисляем на концах $[0; 1]$: $f(0) = -3 < 0$, $f(1) = 1 + 3 - 3 = 1 > 0$. Знаки разные, значит внутри $(0; 1)$ есть корень."
+  },
+  {
+    "id": 124,
+    "m": 4,
+    "type": "trap",
+    "q": "Студент вычислил $\\lim_{x \\to 0} \\frac{\\operatorname{tg} x - \\sin x}{x^3}$, заменив $\\operatorname{tg} x \\sim x$ и $\\sin x \\sim x$, и получил $\\frac{x - x}{x^3} = 0$. В чём его ошибка?",
+    "opts": [
+      "Эквивалентные б.м. нельзя заменять в разности, если главные члены сокращаются",
+      "Функция $\\operatorname{tg} x$ не эквивалентна $x$ при $x \\to 0$",
+      "Предел действительно равен $0$, ошибки нет",
+      "Нельзя применять эквивалентности к дробям со степенью $x^3$"
+    ],
+    "a": 0,
+    "exp": "Замена на эквивалентные б.м. гарантированно верна в произведениях и частных, но в разности $\\alpha - \\beta$ при $\\alpha \\sim \\beta$ главные члены уничтожаются, и остаётся величина более высокого порядка малости (верный ответ: $\\frac{1}{2}$)."
+  },
+  {
+    "id": 125,
+    "m": 4,
+    "type": "practice",
+    "q": "Вычислите предел $\\lim_{x \\to \\infty} \\left(\\frac{2x - 1}{2x + 5}\\right)^{3x}$.",
+    "opts": [
+      "$e^{-9}$",
+      "$e^{9}$",
+      "$e^{-3}$",
+      "$1$"
+    ],
+    "a": 0,
+    "exp": "Выделяем единицу: $\\frac{2x-1}{2x+5} = 1 + \\frac{-6}{2x+5}$. По второму замечательному пределу показатель равен $\\lim_{x\\to\\infty} \\frac{-6 \\cdot 3x}{2x+5} = -9$, значит предел равен $e^{-9}$."
+  },
+  {
+    "id": 126,
+    "m": 4,
+    "type": "practice",
+    "q": "Вычислите предел $\\lim_{x \\to 0} \\frac{e^{2x} - 1}{e^x \\sin x}$.",
+    "opts": [
+      "$2$",
+      "$1$",
+      "$0$",
+      "$\\frac{1}{2}$"
+    ],
+    "a": 0,
+    "exp": "При $x \\to 0$: $e^{2x} - 1 \\sim 2x$, $\\sin x \\sim x$, а $e^x \\to 1$. Подставляя, получаем $\\lim_{x\\to 0} \\frac{2x}{1 \\cdot x} = 2$."
+  },
+  {
+    "id": 127,
+    "m": 4,
+    "type": "trap",
+    "q": "Пусть $f(x)$ и $g(x)$ — бесконечно большие функции при $x \\to \\infty$, причём $\\lim_{x \\to \\infty} \\frac{f(x)}{g(x)} = 0$. Какая из них растёт быстрее (имеет более высокий порядок роста)?",
+    "opts": [
+      "$g(x)$ — б.б.ф. более высокого порядка роста, чем $f(x)$",
+      "$f(x)$ — б.б.ф. более высокого порядка роста, чем $g(x)$",
+      "$f(x)$ и $g(x)$ эквивалентные б.б.ф.",
+      "$f(x)$ и $g(x)$ одного порядка роста"
+    ],
+    "a": 0,
+    "exp": "Раз дробь $\\frac{f(x)}{g(x)} \\to 0$, знаменатель $g(x)$ уходит в бесконечность быстрее числителя $f(x)$. Ловушка: перепутать с бесконечно малыми, где при $K=0$ более высокий порядок малости у числителя."
+  },
+  {
+    "id": 128,
+    "m": 4,
+    "type": "theory",
+    "q": "Какая символическая запись выражает определение конечного предела функции «по Коши» ($\\lim_{x \\to a} f(x) = b$)?",
+    "opts": [
+      "$\\forall \\varepsilon > 0\\; \\exists \\delta(\\varepsilon) > 0\\; \\forall x \\neq a: |x - a| < \\delta \\Rightarrow |f(x) - b| < \\varepsilon$",
+      "$\\exists \\varepsilon > 0\\; \\forall \\delta > 0\\; \\forall x: |x - a| < \\delta \\Rightarrow |f(x) - b| < \\varepsilon$",
+      "$\\forall \\varepsilon > 0\\; \\exists \\delta > 0\\; \\forall x: |f(x) - b| < \\delta \\Rightarrow |x - a| < \\varepsilon$",
+      "$\\forall \\{x_n\\} \\to a \\Rightarrow f(x_n) \\to b$"
+    ],
+    "a": 0,
+    "exp": "По Коши: для любой $\\varepsilon$-окрестности точки $b$ найдётся проколотая $\\delta$-окрестность точки $a$, из которой значения функции попадают в $\\varepsilon$-окрестность $b$. Вариант с $\\{x_n\\}$ — это определение по Гейне."
+  },
+  {
+    "id": 129,
+    "m": 4,
+    "type": "trap",
+    "q": "Является ли сходящейся последовательность $x_n = (-1)^n$? Она ограничена ($|x_n| \\le 1$), почему к ней не применим признак Вейерштрасса?",
+    "opts": [
+      "Она не монотонна, поэтому признак Вейерштрасса не применим (предела нет)",
+      "Она сходится к $0$, так как среднее между $-1$ и $1$ равно $0$",
+      "Она не ограничена снизу",
+      "Она сходится к $1$ и $-1$ одновременно"
+    ],
+    "a": 0,
+    "exp": "Последовательность $(-1)^n$ колеблется между $-1$ и $1$ (не монотонна) и не имеет предела. Признак Вейерштрасса требует одновременно ограниченности и монотонности."
+  },
+  {
+    "id": 130,
+    "m": 4,
+    "type": "practice",
+    "q": "Какого рода разрыв имеет функция $f(x) = \\frac{1}{x^2}$ в точке $x = 0$?",
+    "opts": [
+      "Разрыв 2-го рода",
+      "Устранимый разрыв, так как левый и правый пределы равны $+\\infty$",
+      "Разрыв 1-го рода",
+      "Функция непрерывна в точке $x = 0$"
+    ],
+    "a": 0,
+    "exp": "Оба односторонних предела равны $+\\infty$. По определению, если хотя бы один односторонний предел равен бесконечности, это разрыв 2-го рода. Ловушка: считать разрыв устранимым из-за совпадения знаков $+\\infty$."
+  }
+];
+
+const TICKETS = [
+  {
+    "tag": "Вопрос 1 • Линейная алгебра",
+    "q": "Матрицы. Типы матриц. Операции (сумма, умножение на число, произведение) над матрицами.",
+    "ans": [
+      "<b>Определение:</b> Матрица $A = (a_{ij})_{m\\times n}$ — прямоугольная таблица чисел из $m$ строк и $n$ столбцов.",
+      "<b>Типы:</b> квадратная ($m=n$), прямоугольная ($m\\neq n$), строка ($1\\times n$), столбец ($m\\times 1$), верхняя/нижняя треугольные, диагональная, единичная $E$, нулевая $O$, транспонированная $A^T$, симметрическая ($A=A^T$), кососимметрическая ($A=-A^T$, $a_{ii}=0$).",
+      "<b>Операции:</b> сложение и умножение на число поэлементно; произведение $C_{m\\times q} = A_{m\\times n}B_{n\\times q}$ определено для согласованных матриц: $c_{ij} = \\sum_{k=1}^n a_{ik}b_{kj}$. Некоммутативно ($AB \\neq BA$), $(AB)^T = B^T A^T$."
+    ]
+  },
+  {
+    "tag": "Вопрос 2 • Линейная алгебра",
+    "q": "Определители 2-го и 3-го порядков. Вычисление и свойства определителей. Правило Крамера решения СЛАУ.",
+    "ans": [
+      "<b>Формулы:</b> $\\Delta_2 = a_{11}a_{22}-a_{12}a_{21}$; $\\Delta_3 = a_{11}a_{22}a_{33}+a_{21}a_{32}a_{13}+a_{12}a_{23}a_{31}-(a_{13}a_{22}a_{31}+a_{23}a_{32}a_{11}+a_{12}a_{21}a_{33})$. Разложение: $\\Delta = \\sum_{k=1}^n a_{ik}A_{ik}$, где $A_{ij}=(-1)^{i+j}M_{ij}$.",
+      "<b>Свойства:</b> $\\det A^T = \\det A$; перестановка строк меняет знак; две одинаковые/пропорциональные или нулевая строка $\\Rightarrow \\Delta=0$; общий множитель строки выносится; $\\det(AB)=\\det A\\det B$.",
+      "<b>Правило Крамера:</b> при $\\Delta \\neq 0$ единственное решение $x_k = \\frac{\\Delta_k}{\\Delta}$; при $\\Delta=0$ и $\\exists \\Delta_k \\neq 0$ — несовместна; при $\\Delta=0$ и $\\forall \\Delta_k=0$ — бесконечно много решений или несовместна."
+    ]
+  },
+  {
+    "tag": "Вопрос 3 • Линейная алгебра",
+    "q": "Обратная матрица, её вычисление. Матричный метод решения СЛАУ.",
+    "ans": [
+      "<b>Определение:</b> $A^{-1}$ — обратная к квадратной $A$, если $AA^{-1} = A^{-1}A = E$. Существует и единственна $\\Leftrightarrow \\det A \\neq 0$ (невырожденная матрица).",
+      "<b>Формула:</b> $A^{-1} = \\frac{1}{\\det A} C^T$, где $C = (A_{ij})$ — союзная матрица из алгебраических дополнений.",
+      "<b>Матричный метод:</b> СЛАУ $AX = B$ при $\\det A \\neq 0$ имеет решение $X = A^{-1}B$."
+    ]
+  },
+  {
+    "tag": "Вопрос 4 • Линейная алгебра",
+    "q": "Ранг матрицы, его вычисление. Элементарные преобразования матриц. Теорема Кронекера–Капелли.",
+    "ans": [
+      "<b>Ранг $r(A)$:</b> наивысший порядок минора, отличного от нуля ($0 \\le r(A) \\le \\min(m,n)$). Вычисляется приведением к ступенчатому виду (число ненулевых строк).",
+      "<b>Элементарные преобразования:</b> перестановка строк, умножение строки на число $\\neq 0$, прибавление к строке другой, умноженной на число, отбрасывание нулевой строки, транспонирование.",
+      "<b>Теорема Кронекера–Капелли:</b> СЛАУ совместна $\\Leftrightarrow r(A) = r(A|B)$. Если $r=n$ — единственное решение; если $r<n$ — бесконечно много ($n-r$ свободных переменных)."
+    ]
+  },
+  {
+    "tag": "Вопрос 5 • Линейная алгебра",
+    "q": "Метод Гаусса (метод последовательного исключения переменных).",
+    "ans": [
+      "<b>Прямой ход:</b> расширенная матрица $(A|B)$ элементарными преобразованиями строк приводится к ступенчатому виду. Строка $(0,\\dots,0 \\mid b\\neq 0)$ означает несовместность.",
+      "<b>Обратный ход:</b> из ступенчатой системы последовательно снизу вверх находят базисные переменные (через свободные, если ступенек $k < n$)."
+    ]
+  },
+  {
+    "tag": "Вопрос 6 • Векторная алгебра",
+    "q": "Векторы, линейные операции над ними. Проекции вектора на числовую ось и их свойства. Линейная зависимость векторов.",
+    "ans": [
+      "<b>Вектор:</b> направленный отрезок $\\vec{a}=\\overrightarrow{M_1M_2}$. Линейные операции: сложение (правило треугольника/параллелограмма) и умножение на скаляр $\\lambda$.",
+      "<b>Проекция на ось $l$:</b> $\\text{пр}_l \\vec{a} = |\\vec{a}|\\cos\\varphi$; $\\text{пр}_l(\\lambda\\vec{a}) = \\lambda\\text{пр}_l\\vec{a}$; $\\text{пр}_l(\\vec{a}+\\vec{b}) = \\text{пр}_l\\vec{a} + \\text{пр}_l\\vec{b}$.",
+      "<b>Линейная зависимость:</b> $k_1\\vec{a}_1+\\dots+k_n\\vec{a}_n = \\vec{0}$ выполняется при не всех $k_i=0$ (иначе векторы линейно независимы)."
+    ]
+  },
+  {
+    "tag": "Вопрос 7 • Векторная алгебра",
+    "q": "Базис, разложение вектора по базису. Координаты в декартовой СК. Направляющие косинусы. Деление отрезка, длина вектора.",
+    "ans": [
+      "<b>Базис:</b> упорядоченная пара неколлинеарных векторов на плоскости или тройка некомпланарных векторов в пространстве. Разложение $\\vec{a} = x\\vec{e}_1 + y\\vec{e}_2 + z\\vec{e}_3$ единственно.",
+      "<b>Формулы в ДПСК:</b> $|\\vec{a}| = \\sqrt{a_x^2+a_y^2+a_z^2}$; направляющие косинусы $\\cos\\alpha = \\frac{a_x}{|\\vec{a}|}, \\cos\\beta = \\frac{a_y}{|\\vec{a}|}, \\cos\\gamma = \\frac{a_z}{|\\vec{a}|}$, $\\cos^2\\alpha+\\cos^2\\beta+\\cos^2\\gamma=1$.",
+      "<b>Деление отрезка в отношении $\\lambda = AM/MB$:</b> $x_M = \\frac{x_1+\\lambda x_2}{1+\\lambda}$, $y_M = \\frac{y_1+\\lambda y_2}{1+\\lambda}$, $z_M = \\frac{z_1+\\lambda z_2}{1+\\lambda}$."
+    ]
+  },
+  {
+    "tag": "Вопрос 8 • Векторная алгебра",
+    "q": "Скалярное произведение двух векторов и его свойства.",
+    "ans": [
+      "<b>Определение:</b> $(\\vec{a},\\vec{b}) = |\\vec{a}||\\vec{b}|\\cos\\varphi = a_xb_x + a_yb_y + a_zb_z$.",
+      "<b>Свойства:</b> коммутативность, линейность, $\\vec{a}\\perp\\vec{b} \\Leftrightarrow (\\vec{a},\\vec{b})=0$, $\\vec{a}^2 = |\\vec{a}|^2$, $\\text{пр}_{\\vec{a}}\\vec{b} = \\frac{(\\vec{a},\\vec{b})}{|\\vec{a}|}$, работа силы $A = (\\vec{F},\\vec{S})$."
+    ]
+  },
+  {
+    "tag": "Вопрос 9 • Векторная алгебра",
+    "q": "Векторное произведение двух векторов и его свойства.",
+    "ans": [
+      "<b>Определение:</b> $\\vec{c} = [\\vec{a},\\vec{b}]$: 1) $|\\vec{c}| = |\\vec{a}||\\vec{b}|\\sin\\varphi$; 2) $\\vec{c}\\perp\\vec{a}, \\vec{c}\\perp\\vec{b}$; 3) тройка $(\\vec{a},\\vec{b},\\vec{c})$ правая.",
+      "<b>Свойства:</b> $|[\\vec{a},\\vec{b}]| = S_{\\text{парал}}$; $[\\vec{a},\\vec{b}] = -[\\vec{b},\\vec{a}]$; $\\vec{a}\\parallel\\vec{b} \\Leftrightarrow [\\vec{a},\\vec{b}]=\\vec{0}$; в координатах — определитель 3-го порядка с $\\vec{i},\\vec{j},\\vec{k}$; момент силы $\\vec{M}_O = [\\overrightarrow{OA},\\vec{F}]$."
+    ]
+  },
+  {
+    "tag": "Вопрос 10 • Векторная алгебра",
+    "q": "Смешанное произведение трёх векторов и его свойства.",
+    "ans": [
+      "<b>Определение:</b> $(\\vec{a},\\vec{b},\\vec{c}) = ([\\vec{a},\\vec{b}],\\vec{c})$ — определитель 3-го порядка из координат векторов.",
+      "<b>Свойства:</b> $|(\\vec{a},\\vec{b},\\vec{c})| = V_{\\text{парал}}$ ($V_{\\text{пир}} = \\frac{1}{6}|(\\vec{a},\\vec{b},\\vec{c})|$); знак «+» для правой тройки, «−» для левой; циклическая перестановка сохраняет значение; компланарность $\\Leftrightarrow (\\vec{a},\\vec{b},\\vec{c})=0$."
+    ]
+  },
+  {
+    "tag": "Вопрос 11 • Аналитическая геометрия",
+    "q": "Плоскость в пространстве. Плоскость через точку перпендикулярно вектору. Общее уравнение и частные случаи.",
+    "ans": [
+      "<b>Уравнение через точку $M_0$ и нормаль $\\vec{n}=\\{A,B,C\\}$:</b> $A(x-x_0)+B(y-y_0)+C(z-z_0)=0 \\Rightarrow Ax+By+Cz+D=0$ (общее уравнение).",
+      "<b>Частные случаи:</b> $D=0$ — через $O(0,0,0)$; $A=0$ — параллельна $Ox$; $A=D=0$ — через $Ox$; $A=B=0$ — параллельна $Oxy$; $A=B=D=0$ — плоскость $z=0$."
+    ]
+  },
+  {
+    "tag": "Вопрос 12 • Аналитическая геометрия",
+    "q": "Уравнение плоскости в отрезках. Уравнение плоскости, проходящей через три точки.",
+    "ans": [
+      "<b>В отрезках:</b> $\\frac{x}{a} + \\frac{y}{b} + \\frac{z}{c} = 1$, где $a = -D/A$, $b = -D/B$, $c = -D/C$.",
+      "<b>Через три точки $M_1, M_2, M_3$:</b> $\\begin{vmatrix} x-x_1 & y-y_1 & z-z_1 \\\\ x_2-x_1 & y_2-y_1 & z_2-z_1 \\\\ x_3-x_1 & y_3-y_1 & z_3-z_1 \\end{vmatrix} = 0$."
+    ]
+  },
+  {
+    "tag": "Вопрос 13 • Аналитическая геометрия",
+    "q": "Нормальное уравнение плоскости. Переход от общего к нормальному. Расстояние от точки до плоскости.",
+    "ans": [
+      "<b>Нормальное уравнение:</b> $x\\cos\\alpha + y\\cos\\beta + z\\cos\\gamma - p = 0$ ($p > 0$ — расстояние от $O(0,0,0)$ до плоскости).",
+      "<b>Переход:</b> умножить общее уравнение на $\\mu = \\pm\\frac{1}{\\sqrt{A^2+B^2+C^2}}$, знак $\\mu$ противоположен знаку $D$.",
+      "<b>Расстояние от $M_1(x_1,y_1,z_1)$:</b> $d = \\frac{|Ax_1+By_1+Cz_1+D|}{\\sqrt{A^2+B^2+C^2}}$."
+    ]
+  },
+  {
+    "tag": "Вопрос 14 • Аналитическая геометрия",
+    "q": "Взаимное расположение двух плоскостей в пространстве. Угол и расстояние между плоскостями.",
+    "ans": [
+      "<b>Параллельность:</b> $\\frac{A_1}{A_2}=\\frac{B_1}{B_2}=\\frac{C_1}{C_2}\\neq\\frac{D_1}{D_2}$. <b>Перпендикулярность:</b> $A_1A_2+B_1B_2+C_1C_2=0$.",
+      "<b>Угол:</b> $\\cos\\varphi = \\frac{|A_1A_2+B_1B_2+C_1C_2|}{\\sqrt{A_1^2+B_1^2+C_1^2}\\sqrt{A_2^2+B_2^2+C_2^2}}$. <b>Расстояние (для параллельных):</b> $d = \\frac{|D_1-D_2|}{\\sqrt{A^2+B^2+C^2}}$."
+    ]
+  },
+  {
+    "tag": "Вопрос 15 • Аналитическая геометрия",
+    "q": "Канонические и параметрические уравнения прямой. Прямая через две точки. Угол и расстояние от точки до прямой.",
+    "ans": [
+      "<b>Уравнения:</b> канонические $\\frac{x-x_0}{m}=\\frac{y-y_0}{n}=\\frac{z-z_0}{p}$; параметрические $x=x_0+mt, y=y_0+nt, z=z_0+pt$; через две точки $\\frac{x-x_1}{x_2-x_1}=\\frac{y-y_1}{y_2-y_1}=\\frac{z-z_1}{z_2-z_1}$.",
+      "<b>Угол между прямыми:</b> $\\cos\\varphi = \\frac{(\\vec{S}_1,\\vec{S}_2)}{|\\vec{S}_1||\\vec{S}_2|}$. <b>Расстояние от $M_1$ до прямой:</b> $d = \\frac{|[\\vec{S},\\overrightarrow{M_0M_1}]|}{|\\vec{S}|}$."
+    ]
+  },
+  {
+    "tag": "Вопрос 16 • Аналитическая геометрия",
+    "q": "Общие уравнения прямой в пространстве и переход от них к каноническим уравнениям. Пучок плоскостей.",
+    "ans": [
+      "<b>Общие уравнения:</b> система двух пересекающихся плоскостей. Для перехода к каноническим: $\\vec{S} = [\\vec{n}_1, \\vec{n}_2]$, а точка $M_0$ находится подстановкой, например, $z_0=0$.",
+      "<b>Пучок плоскостей:</b> $\\alpha(A_1x+B_1y+C_1z+D_1) + \\beta(A_2x+B_2y+C_2z+D_2) = 0$ — множество всех плоскостей, проходящих через данную прямую."
+    ]
+  },
+  {
+    "tag": "Вопрос 17 • Аналитическая геометрия",
+    "q": "Взаимное расположение прямой и плоскости. Точка встречи. Угол между прямой и плоскостью.",
+    "ans": [
+      "<b>Угол:</b> $\\sin\\varphi = \\frac{|Am+Bn+Cp|}{\\sqrt{A^2+B^2+C^2}\\sqrt{m^2+n^2+p^2}}$. Параллельность: $Am+Bn+Cp=0$; перпендикулярность: $\\frac{A}{m}=\\frac{B}{n}=\\frac{C}{p}$.",
+      "<b>Точка встречи:</b> подставить параметрические уравнения прямой в уравнение плоскости, найти $t$ и вычислить $x, y, z$."
+    ]
+  },
+  {
+    "tag": "Вопрос 18 • Аналитическая геометрия",
+    "q": "Взаимное расположение двух прямых в пространстве. Расстояние и точка пересечения двух прямых.",
+    "ans": [
+      "<b>В одной плоскости:</b> $(\\overrightarrow{M_1M_2},\\vec{S}_1,\\vec{S}_2)=0$ (параллельны при пропорциональности $\\vec{S}_1,\\vec{S}_2$, иначе пересекаются; точка пересечения находится из системы с параметрами $t$ и $\\tau$).",
+      "<b>Скрещивающиеся:</b> $(\\overrightarrow{M_1M_2},\\vec{S}_1,\\vec{S}_2)\\neq 0$; расстояние между ними $d = \\frac{|(\\overrightarrow{M_1M_2},\\vec{S}_1,\\vec{S}_2)|}{|[\\vec{S}_1,\\vec{S}_2]|}$."
+    ]
+  },
+  {
+    "tag": "Вопрос 19 • Аналитическая геометрия",
+    "q": "Вывод канонического уравнения эллипса.",
+    "ans": [
+      "<b>Определение:</b> $MF_1 + MF_2 = 2a$ ($2a > 2c$, фокусы $(\\pm c; 0)$): $\\sqrt{(x+c)^2+y^2} + \\sqrt{(x-c)^2+y^2} = 2a$.",
+      "<b>Вывод:</b> перенос корня, два возведения в квадрат и приведение подобных дают $(a^2-c^2)x^2 + a^2y^2 = a^2(a^2-c^2)$. Обозначая $b^2 = a^2 - c^2$, получаем $\\frac{x^2}{a^2} + \\frac{y^2}{b^2} = 1$, $\\varepsilon = \\frac{c}{a} < 1$."
+    ]
+  },
+  {
+    "tag": "Вопрос 20 • Аналитическая геометрия",
+    "q": "Вывод канонического уравнения гиперболы.",
+    "ans": [
+      "<b>Определение:</b> $|MF_1 - MF_2| = 2a$ ($2a < 2c$, фокусы $(\\pm c; 0)$): $\\sqrt{(x+c)^2+y^2} - \\sqrt{(x-c)^2+y^2} = \\pm 2a$.",
+      "<b>Вывод:</b> после двукратного возведения в квадрат $(a^2-c^2)x^2 + a^2y^2 = a^2(a^2-c^2)$. Полагая $b^2 = c^2 - a^2 > 0$, получаем $\\frac{x^2}{a^2} - \\frac{y^2}{b^2} = 1$, асимптоты $y = \\pm\\frac{b}{a}x$, $\\varepsilon = \\frac{c}{a} > 1$."
+    ]
+  },
+  {
+    "tag": "Вопрос 21 • Аналитическая геометрия",
+    "q": "Вывод канонического уравнения параболы.",
+    "ans": [
+      "<b>Определение:</b> $PD = PF$, где фокус $F(p/2; 0)$, директриса $x = -p/2$ ($p > 0$).",
+      "<b>Вывод:</b> $x + \\frac{p}{2} = \\sqrt{(x - \\frac{p}{2})^2 + y^2} \\Rightarrow x^2 + px + \\frac{p^2}{4} = x^2 - px + \\frac{p^2}{4} + y^2 \\Rightarrow y^2 = 2px$."
+    ]
+  },
+  {
+    "tag": "Вопрос 22 • Математический анализ",
+    "q": "Числовые последовательности. Ограниченная (неограниченная) последовательность. Б.м. и б.б. последовательности, их связь.",
+    "ans": [
+      "<b>Ограниченность:</b> $\\exists M>0\\,\\forall n: |x_n|\\le M$. <b>Б.м.:</b> $\\forall\\varepsilon>0\\,\\exists N\\,\\forall n>N: |x_n|<\\varepsilon$. <b>Б.б.:</b> $\\forall M>0\\,\\exists N\\,\\forall n>N: |x_n|>M$.",
+      "<b>Свойства и связь:</b> сумма и произведение б.м., а также произведение ограниченной на б.м. — б.м. Если $x_n$ — б.б. ($x_n\\neq 0$), то $1/x_n$ — б.м., и наоборот."
+    ]
+  },
+  {
+    "tag": "Вопрос 23 • Математический анализ",
+    "q": "Предел числовой последовательности. Основные теоремы о пределах сходящихся ЧП. Предел $x_n = (1 + 1/n)^n$.",
+    "ans": [
+      "<b>Определение:</b> $\\lim_{n\\to\\infty} x_n = a \\Leftrightarrow \\forall\\varepsilon>0\\,\\exists N\\,\\forall n>N: |x_n-a|<\\varepsilon$.",
+      "<b>Теоремы:</b> единственность предела, ограниченность сходящейся ЧП, теорема о промежуточной ЧП, предельный переход в неравенстве ($x_n < y_n \\Rightarrow \\lim x_n \\le \\lim y_n$), признак Вейерштрасса.",
+      "<b>Число $e$:</b> по биному Ньютона $x_n = (1+1/n)^n$ возрастает и $2 \\le x_n < 3$. По признаку Вейерштрасса существует предел $e \\approx 2{,}71828\\dots$"
+    ]
+  },
+  {
+    "tag": "Вопрос 24 • Математический анализ",
+    "q": "Абсолютная величина числа и её свойства. Функция, способы задания. Элементарные функции и основные свойства.",
+    "ans": [
+      "<b>Модуль:</b> $|x|<a \\Leftrightarrow -a<x<a$; $|x|>a \\Leftrightarrow x<-a \\lor x>a$; $|A+B|\\le|A|+|B|$; $|A-B|\\ge|A|-|B|$.",
+      "<b>Функция:</b> табличный, графический, аналитический (явный/неявный) способы. Основные элементарные: $x^\\alpha, a^x, \\log_a x$, тригонометрические и обратные тригонометрические.",
+      "<b>Свойства:</b> чётность ($f(-x)=f(x)$), нечётность ($f(-x)=-f(x)$), периодичность ($f(x+T)=f(x)$), монотонность."
+    ]
+  },
+  {
+    "id": 25,
+    "tag": "Вопрос 25 • Математический анализ",
+    "q": "Предел функции. Основные теоремы о пределах функции. Односторонние пределы.",
+    "ans": [
+      "<b>По Коши:</b> $\\forall\\varepsilon>0\\,\\exists\\delta>0\\,\\forall x\\neq a: |x-a|<\\delta \\Rightarrow |f(x)-b|<\\varepsilon$. <b>По Гейне:</b> $\\forall x_n\\to a\\,(x_n\\neq a) \\Rightarrow f(x_n)\\to b$.",
+      "<b>Односторонние пределы:</b> $f(a-0)$ и $f(a+0)$; предел в точке существует $\\Leftrightarrow f(a-0) = f(a+0)$.",
+      "<b>Теоремы:</b> о пределе суммы, произведения, частного ($B\\neq 0$), вынесении константы, промежуточной функции и сохранении знака."
+    ]
+  },
+  {
+    "tag": "Вопрос 26 • Математический анализ",
+    "q": "Первый и второй замечательные пределы.",
+    "ans": [
+      "<b>Первый:</b> $\\lim_{x\\to 0}\\frac{\\sin x}{x} = 1$ (доказывается через неравенство площадей $\\sin x < x < \\operatorname{tg} x$ и промежуточную функцию). Следствия: $\\frac{\\operatorname{tg} x}{x}\\to 1$, $\\frac{\\arcsin x}{x}\\to 1$, $\\frac{\\operatorname{arctg} x}{x}\\to 1$, $\\frac{1-\\cos x}{x^2}\\to \\frac{1}{2}$.",
+      "<b>Второй:</b> $\\lim_{x\\to\\infty}(1+\\frac{1}{x})^x = e$ или $\\lim_{\\alpha\\to 0}(1+\\alpha)^{1/\\alpha} = e$."
+    ]
+  },
+  {
+    "tag": "Вопрос 27 • Математический анализ",
+    "q": "Б.м. и б.б. функции, их сравнение. Эквивалентные б.м. функции. Важные вспомогательные пределы.",
+    "ans": [
+      "<b>Сравнение:</b> по пределу $K = \\lim \\frac{\\alpha(x)}{\\beta(x)}$ ($K=0$ — выше порядок малости; $K=\\text{const}\\neq 0$ — одного порядка; $K=1$ — эквивалентные $\\alpha\\sim\\beta$).",
+      "<b>Эквивалентности при $\\alpha\\to 0$:</b> $\\sin\\alpha, \\arcsin\\alpha, \\operatorname{tg}\\alpha, \\operatorname{arctg}\\alpha, e^\\alpha-1, \\ln(1+\\alpha) \\sim \\alpha$; $1-\\cos\\alpha \\sim \\frac{\\alpha^2}{2}$; $(1+\\alpha)^m-1 \\sim m\\alpha$; $a^\\alpha-1 \\sim \\alpha\\ln a$; $\\log_a(1+\\alpha) \\sim \\frac{\\alpha}{\\ln a}$."
+    ]
+  },
+  {
+    "tag": "Вопрос 28 • Математический анализ",
+    "q": "Определение непрерывности функции в точке и на множестве. Непрерывность элементарных функций. Классификация точек разрыва.",
+    "ans": [
+      "<b>Непрерывность в $x_0$:</b> $\\lim_{x\\to x_0} f(x) = f(x_0) \\Leftrightarrow \\lim_{\\Delta x\\to 0} \\Delta f(x_0) = 0$. Всякая элементарная функция непрерывна в каждой точке своей области определения.",
+      "<b>Точки разрыва:</b> 1) устранимый ($f(a-0)=f(a+0)\\neq f(a)$); 2) 1-го рода ($f(a-0)\\neq f(a+0)$, оба конечны); 3) 2-го рода (хотя бы один предел бесконечен или не существует)."
+    ]
+  },
+  {
+    "tag": "Вопрос 29 • Математический анализ",
+    "q": "Теоремы о непрерывных функциях на отрезке (о сохранении знака, I и II Больцано–Коши).",
+    "ans": [
+      "<b>О сохранении знака:</b> если $f$ непрерывна в $x_0$ и $f(x_0)\\neq 0$, то в некоторой $\\delta$-окрестности $x_0$ она сохраняет знак $f(x_0)$.",
+      "<b>I Больцано–Коши:</b> если $f$ непрерывна на $[a;b]$ и $f(a)\\cdot f(b)<0$, то $\\exists c\\in(a;b): f(c)=0$.",
+      "<b>II Больцано–Коши:</b> непрерывная на $[a;b]$ функция принимает все промежуточные значения между $f(a)$ и $f(b)$."
+    ]
+  },
+  {
+    "tag": "Вопрос 30 • Математический анализ",
+    "q": "Теоремы о непрерывных функциях на отрезке (I и II Вейерштрасса).",
+    "ans": [
+      "<b>I теорема Вейерштрасса:</b> функция, непрерывная на отрезке $[a;b]$, ограничена на нём.",
+      "<b>II теорема Вейерштрасса:</b> функция, непрерывная на отрезке $[a;b]$, достигает на нём свои наименьшее $m$ и наибольшее $M$ значения."
+    ]
+  }
+];
+
+const CHEATSHEET = [
+  [
+    "Умножение матриц $A_{m\\times n} \\cdot B_{n\\times q}$",
+    "Размер результата $m \\times q$; $(AB)^T = B^T A^T$; в общем случае $AB \\neq BA$"
+  ],
+  [
+    "Обратная матрица $A^{-1}$",
+    "$A^{-1} = \\frac{1}{\\det A} C^T$ (существует при $\\det A \\neq 0$); решение СЛАУ: $X = A^{-1}B$"
+  ],
+  [
+    "Правило Крамера",
+    "$x_k = \\frac{\\Delta_k}{\\Delta}$ при $\\Delta \\neq 0$; при $\\Delta=0$ и $\\exists \\Delta_k \\neq 0$ — решений нет"
+  ],
+  [
+    "Теорема Кронекера–Капелли",
+    "СЛАУ совместна $\\Leftrightarrow r(A) = r(A|B)$. Единств. решение при $r = n$; беск. много при $r < n$"
+  ],
+  [
+    "Деление отрезка в отношении $\\lambda = AM/MB$",
+    "$x_M = \\frac{x_1+\\lambda x_2}{1+\\lambda},\\; y_M = \\frac{y_1+\\lambda y_2}{1+\\lambda},\\; z_M = \\frac{z_1+\\lambda z_2}{1+\\lambda}$"
+  ],
+  [
+    "Скалярное произведение",
+    "$(\\vec{a},\\vec{b}) = |\\vec{a}||\\vec{b}|\\cos\\varphi = a_xb_x+a_yb_y+a_zb_z$; $\\vec{a}\\perp\\vec{b} \\Leftrightarrow (\\vec{a},\\vec{b})=0$"
+  ],
+  [
+    "Векторное произведение",
+    "$|[\\vec{a},\\vec{b}]| = |\\vec{a}||\\vec{b}|\\sin\\varphi = S_{\\text{парал}}$; $\\vec{a}\\parallel\\vec{b} \\Leftrightarrow [\\vec{a},\\vec{b}]=\\vec{0}$"
+  ],
+  [
+    "Смешанное произведение",
+    "$|(\\vec{a},\\vec{b},\\vec{c})| = V_{\\text{парал}}$; $V_{\\text{пир}} = \\frac{1}{6}|(\\vec{a},\\vec{b},\\vec{c})|$; компланарность $\\Leftrightarrow (\\vec{a},\\vec{b},\\vec{c})=0$"
+  ],
+  [
+    "Уравнения плоскости",
+    "Общее: $Ax+By+Cz+D=0$; в отрезках: $\\frac{x}{a}+\\frac{y}{b}+\\frac{z}{c}=1$"
+  ],
+  [
+    "Расстояние от точки до плоскости",
+    "$d = \\frac{|Ax_1+By_1+Cz_1+D|}{\\sqrt{A^2+B^2+C^2}}$; между парал. плоскостями: $d = \\frac{|D_1-D_2|}{\\sqrt{A^2+B^2+C^2}}$"
+  ],
+  [
+    "Угол между прямой и плоскостью",
+    "$\\sin\\varphi = \\frac{|Am+Bn+Cp|}{\\sqrt{A^2+B^2+C^2}\\sqrt{m^2+n^2+p^2}}$ (именно $\\sin\\varphi$!)"
+  ],
+  [
+    "Расстояние от точки до прямой / между скрещ.",
+    "До прямой: $d = \\frac{|[\\vec{S},\\overrightarrow{M_0M_1}]|}{|\\vec{S}|}$; между скрещ.: $d = \\frac{|(\\overrightarrow{M_1M_2},\\vec{S}_1,\\vec{S}_2)|}{|[\\vec{S}_1,\\vec{S}_2]|}$"
+  ],
+  [
+    "Эллипс",
+    "$\\frac{x^2}{a^2}+\\frac{y^2}{b^2}=1$, $b^2=a^2-c^2$, $\\varepsilon = \\frac{c}{a} < 1$"
+  ],
+  [
+    "Гипербола",
+    "$\\frac{x^2}{a^2}-\\frac{y^2}{b^2}=1$, $b^2=c^2-a^2$, $\\varepsilon = \\frac{c}{a} > 1$, асимптоты $y = \\pm\\frac{b}{a}x$"
+  ],
+  [
+    "Парабола",
+    "$y^2 = 2px$, фокус $F(p/2; 0)$, директриса $x = -p/2$, $\\varepsilon = 1$"
+  ],
+  [
+    "Замечательные пределы",
+    "$\\lim_{x\\to 0}\\frac{\\sin x}{x} = 1$; $\\lim_{x\\to\\infty}(1+\\frac{1}{x})^x = e$; $\\lim_{\\alpha\\to 0}(1+\\alpha)^{1/\\alpha} = e$"
+  ],
+  [
+    "Эквивалентные б.м. ($\\alpha \\to 0$)",
+    "$\\sin\\alpha, \\arcsin\\alpha, \\operatorname{tg}\\alpha, \\operatorname{arctg}\\alpha, e^\\alpha-1, \\ln(1+\\alpha) \\sim \\alpha$; $1-\\cos\\alpha \\sim \\frac{\\alpha^2}{2}$; $(1+\\alpha)^m-1 \\sim m\\alpha$"
+  ],
+  [
+    "Вспомогательные пределы ($x \\to 0$)",
+    "$\\frac{a^x-1}{x}\\to \\ln a$; $\\frac{\\log_a(1+x)}{x}\\to \\frac{1}{\\ln a}$; $\\frac{(1+x)^m-1}{x}\\to m$"
+  ],
+  [
+    "Классификация разрывов в $x=a$",
+    "Устранимый: $f(a-0)=f(a+0)\\neq f(a)$; 1-го рода: $f(a-0)\\neq f(a+0)$ конечны; 2-го рода: $\\infty$ или не сущ."
+  ]
+];
+
+document.title = CONFIG.appTitle + " — Тренажёр";
+document.getElementById("appTitle").textContent = CONFIG.appTitle;
+document.getElementById("appBadge").textContent = CONFIG.appBadge;
+document.getElementById("ticketsCount").textContent = TICKETS.length;
+
+function renderMath() {
+  if (window.renderMathInElement) {
+    renderMathInElement(document.body, {
+      delimiters: [
+        { left: "$$", right: "$$", display: true },
+        { left: "$", right: "$", display: false }
+      ],
+      throwOnError: false
+    });
+  }
+}
+window.renderMath = renderMath;
+
+const STORAGE_KEY = CONFIG.storageKey;
+
+let state = {
+  userId: "",
+  userName: "",
+  weights: {},
+  seen: {},
+  mistakes: {},
+  favs: {},
+  ticketDone: {},
+  lastTab: "infinite",
+  infiniteTypeFilter: "all",
+  streak: 0,
+  bestStreak: 0,
+  totalSolved: 0,
+  totalCorrect: 0,
+  bestExam: 0,
+  examsPassed: 0,
+  examLog: [],
+  lastSynced: null,
+  infiniteSession: null,
+  linearSessions: {},
+  history: []
+};
+
+try {
+  const raw = localStorage.getItem(STORAGE_KEY);
+  if (raw) {
+    const saved = JSON.parse(raw);
+    if (saved && typeof saved === "object") {
+      state = { ...state, ...saved };
+      if (!Array.isArray(state.history)) state.history = [];
+      if (!Array.isArray(state.examLog)) state.examLog = [];
+      if (!state.linearSessions) state.linearSessions = {};
+      if (typeof state.streak !== "number") state.streak = 0;
+      if (typeof state.bestStreak !== "number") state.bestStreak = state.streak;
+      if (!state.totalSolved && state.history.length) {
+        state.totalSolved = state.history.length;
+        state.totalCorrect = state.history.filter(h => h.isRight).length;
+      }
+    }
+  }
+} catch (e) {}
+
+if (!state.userId) {
+  state.userId = "u_" + Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
+}
+
+function showToast(msg) {
+  const el = document.getElementById("toastBox");
+  el.textContent = msg;
+  el.classList.remove("hidden");
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => el.classList.add("hidden"), 3200);
+}
+
+function flashSaveBadge() {
+  const el = document.getElementById("saveBadge");
+  if (!el) return;
+  const now = new Date();
+  const hh = String(now.getHours()).padStart(2, "0");
+  const mm = String(now.getMinutes()).padStart(2, "0");
+  el.textContent = `✓ ${hh}:${mm}`;
+}
+
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    flashSaveBadge();
+  } catch (e) {}
+  updateStats();
+}
+
+function getWeight(id) {
+  return state.weights[id] !== undefined ? state.weights[id] : 10;
+}
+
+function getTypeInfo(type) {
+  if (type === "practice") return { label: "🧮 Задача", cls: "type-practice" };
+  if (type === "trap") return { label: "⚠️ Ловушка", cls: "type-trap" };
+  return { label: "📖 Теория", cls: "type-theory" };
+}
+
+function getStatusInfo(id) {
+  if (!state.seen[id]) return { label: "Новый", cls: "status-new", code: "new" };
+  const w = getWeight(id);
+  if (w >= 14) return { label: "Ловушка", cls: "status-hard", code: "hard" };
+  if (w <= 2.5) return { label: "Усвоен", cls: "status-ok", code: "ok" };
+  return { label: "Закрепление", cls: "status-mid", code: "mid" };
+}
+
+function computeUserMetrics() {
+  let mastered = 0, hard = 0, seenCnt = 0;
+  QUESTIONS.forEach(q => {
+    if (state.seen[q.id]) {
+      seenCnt++;
+      const w = getWeight(q.id);
+      if (w <= 2.5) mastered++;
+      if (w >= 14) hard++;
+    }
+  });
+  const solved = state.totalSolved || 0;
+  const correct = state.totalCorrect || 0;
+  const acc = solved > 0 ? Math.round((correct / solved) * 100) : 0;
+  const bestExam = state.bestExam || 0;
+  const bestStreak = state.bestStreak || 0;
+  const totalScore = Math.round(mastered * 10 + bestExam * 5 + correct * (acc / 100));
+  return { mastered, hard, seenCnt, solved, correct, acc, bestExam, bestStreak, totalScore };
+}
+
+function updateStats() {
+  const m = computeUserMetrics();
+  document.getElementById("errCount").textContent = Object.keys(state.mistakes).length;
+  document.getElementById("favCount").textContent = Object.keys(state.favs).length;
+  document.getElementById("histCount").textContent = state.history.length;
+  document.getElementById("statsBar").innerHTML = `
+    <div class="stat-pill">Пройдено: <b>${m.seenCnt}/${QUESTIONS.length}</b></div>
+    <div class="stat-pill ok">Усвоено: <b>${m.mastered}</b></div>
+    <div class="stat-pill err">Сложных: <b>${m.hard}</b></div>
+    <div class="stat-pill streak">🔥 Серия: <b>${state.streak || 0}</b></div>
+  `;
+  const pBtn = document.getElementById("hdrProfileBtn");
+  if (pBtn) pBtn.textContent = state.userName ? `👤 ${state.userName.slice(0, 14)}` : "👤 Профиль";
+}
+
+function shuffleOptions(q) {
+  const indexed = q.opts.map((text, idx) => ({ text, isCorrect: idx === q.a }));
+  for (let i = indexed.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [indexed[i], indexed[j]] = [indexed[j], indexed[i]];
+  }
+  return indexed;
+}
+
+function formatTimeAgo(ts) {
+  if (!ts) return "";
+  const diffMin = Math.floor((Date.now() - ts) / 60000);
+  if (diffMin < 1) return "только что";
+  if (diffMin < 60) return `${diffMin} мин. назад`;
+  const diffH = Math.floor(diffMin / 60);
+  if (diffH < 24) return `${diffH} ч. назад`;
+  const d = new Date(ts);
+  return d.toLocaleDateString("ru-RU") + " " + d.toLocaleTimeString("ru-RU", {hour: "2-digit", minute: "2-digit"});
+}
+
+let activeTab = (state.lastTab && state.lastTab !== "top") ? state.lastTab : "infinite";
+let examTimer = null;
+let currentCardHandlers = null;
+let mapExpanded = true;
+
+// Quick Formula Drawer
+function openFormulaDrawer() {
+  const modal = document.getElementById("formulaModal");
+  modal.classList.remove("hidden");
+  renderDrawerTable("");
+  const inp = document.getElementById("drawerSearch");
+  inp.value = "";
+  setTimeout(() => inp.focus(), 50);
+}
+function closeFormulaDrawer() {
+  document.getElementById("formulaModal").classList.add("hidden");
+}
+function renderDrawerTable(query) {
+  const q = query.toLowerCase();
+  const rows = CHEATSHEET.filter(r => r[0].toLowerCase().includes(q) || r[1].toLowerCase().includes(q));
+  document.getElementById("drawerBody").innerHTML = `
+    <table>
+      <thead><tr><th>Тема</th><th>Формула / правило</th></tr></thead>
+      <tbody>${rows.map(r => `<tr><td><b>${r[0]}</b></td><td>${r[1]}</td></tr>`).join("")}</tbody>
+    </table>
+  `;
+  renderMath();
+}
+document.getElementById("drawerSearch").oninput = (e) => renderDrawerTable(e.target.value);
+
+// Silent background stats sync to Google Sheets
+function syncToSheet() {
+  if (!CONFIG.statsUrl) return Promise.resolve(false);
+  const m = computeUserMetrics();
+  if (m.solved === 0) return Promise.resolve(false);
+
+  return fetch(CONFIG.statsUrl, {
+    method: "POST",
+    mode: "no-cors",
+    headers: { "Content-Type": "text/plain;charset=utf-8" },
+    body: JSON.stringify({
+      userId: state.userId,
+      userName: state.userName || "Аноним",
+      isPublic: false,
+      mastered: m.mastered,
+      solved: m.solved,
+      correct: m.correct,
+      bestExam: m.bestExam,
+      bestStreak: m.bestStreak
+    })
+  }).then(() => {
+    state.lastSynced = Date.now();
+    saveState();
+    return true;
+  }).catch(() => false);
+}
+
+// Keyboard navigation
+document.addEventListener("keydown", (e) => {
+  if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA") {
+    if (e.key === "Escape") closeFormulaDrawer();
+    return;
+  }
+  if (e.key === "Escape") {
+    closeFormulaDrawer();
+    return;
+  }
+  if (e.key.toLowerCase() === "h" || e.key.toLowerCase() === "р") {
+    const modal = document.getElementById("formulaModal");
+    if (modal.classList.contains("hidden")) openFormulaDrawer();
+    else closeFormulaDrawer();
+    return;
+  }
+  if (!currentCardHandlers) return;
+
+  const keyMap = { "1": 0, "2": 1, "3": 2, "4": 3, "a": 0, "b": 1, "c": 2, "d": 3, "ф": 0, "и": 1, "с": 2, "в": 3 };
+  const k = e.key.toLowerCase();
+  if (k in keyMap && !currentCardHandlers.isAnswered()) {
+    e.preventDefault();
+    currentCardHandlers.choose(keyMap[k]);
+  } else if ((e.key === "Enter" || e.key === " " || e.key === "ArrowRight") && currentCardHandlers.isAnswered()) {
+    e.preventDefault();
+    currentCardHandlers.next();
+  } else if (k === "f" || k === "а") {
+    e.preventDefault();
+    currentCardHandlers.toggleFav();
+  }
+});
+
+function pickWeightedQuestion(excludeId, typeFilter = "all") {
+  const base = typeFilter === "all" ? QUESTIONS : QUESTIONS.filter(q => q.type === typeFilter);
+  if (base.length === 0) return QUESTIONS[0] || null;
+  if (base.length === 1) return base[0];
+  const pool = base.filter(q => q.id !== excludeId);
+  let total = 0;
+  pool.forEach(q => { total += getWeight(q.id); });
+  let r = Math.random() * total;
+  for (const q of pool) {
+    r -= getWeight(q.id);
+    if (r <= 0) return q;
+  }
+  return pool[0];
+}
+
+function recordHistory(q, isRight, mode) {
+  state.totalSolved = (state.totalSolved || 0) + 1;
+  if (isRight) state.totalCorrect = (state.totalCorrect || 0) + 1;
+  state.history.unshift({
+    qId: q.id,
+    m: q.m,
+    isRight,
+    mode,
+    ts: Date.now()
+  });
+  if (state.history.length > 300) state.history.length = 300;
+  if (state.totalSolved % 5 === 0) {
+    syncToSheet();
+  }
+}
+
+function setInfiniteTypeFilter(t) {
+  state.infiniteTypeFilter = t;
+  saveState();
+  resumeOrStartInfinite(true);
+}
+
+function resumeOrStartInfinite(forceNext = false) {
+  clearInterval(examTimer);
+  currentCardHandlers = null;
+  if (!QUESTIONS.length) {
+    document.getElementById("viewContainer").innerHTML = `<div class="card"><p>Добавьте вопросы в массив QUESTIONS.</p></div>`;
+    return;
+  }
+  const tf = state.infiniteTypeFilter || "all";
+  let sess = state.infiniteSession;
+  const curQObj = sess ? QUESTIONS.find(x => x.id === sess.qId) : null;
+  const matchesFilter = curQObj && (tf === "all" || curQObj.type === tf);
+  if (!sess || forceNext || !matchesFilter) {
+    const prevId = sess ? sess.qId : null;
+    const nextQ = pickWeightedQuestion(prevId, tf);
+    sess = {
+      qId: nextQ.id,
+      shuffledOpts: shuffleOptions(nextQ),
+      answered: false,
+      chosenIdx: null,
+      totalAnswered: sess ? (sess.totalAnswered || 0) : 0,
+      totalCorrect: sess ? (sess.totalCorrect || 0) : 0,
+      timestamp: Date.now()
+    };
+    state.infiniteSession = sess;
+    saveState();
+  }
+
+  const q = QUESTIONS.find(x => x.id === sess.qId);
+  const acc = sess.totalAnswered > 0 ? Math.round((sess.totalCorrect / sess.totalAnswered) * 100) : 0;
+  const cntTh = QUESTIONS.filter(x => x.type === "theory").length;
+  const cntPr = QUESTIONS.filter(x => x.type === "practice").length;
+  const cntTr = QUESTIONS.filter(x => x.type === "trap").length;
+  const filterHtml = `
+    <div class="filter-bar" style="margin-bottom:12px;">
+      <button class="filter-pill ${tf==='all'?'active':''}" onclick="setInfiniteTypeFilter('all')">Все (${QUESTIONS.length})</button>
+      <button class="filter-pill ${tf==='practice'?'active':''}" onclick="setInfiniteTypeFilter('practice')">🧮 Только задачи (${cntPr})</button>
+      <button class="filter-pill ${tf==='theory'?'active':''}" onclick="setInfiniteTypeFilter('theory')">📖 Только теория (${cntTh})</button>
+      <button class="filter-pill ${tf==='trap'?'active':''}" onclick="setInfiniteTypeFilter('trap')">⚠️ Только ловушки (${cntTr})</button>
+    </div>
+  `;
+  const banner = filterHtml + ((sess.totalAnswered > 0 && !forceNext) ? `
+    <div class="resume-banner">
+      <div>📌 <b>Сессия восстановлена:</b> решено <b>${sess.totalAnswered}</b> вопр. (точность <b>${acc}%</b>) • ${formatTimeAgo(sess.timestamp)}</div>
+      <button class="btn btn-sec" style="padding:5px 10px;font-size:0.78rem;" onclick="state.infiniteSession=null;saveState();resumeOrStartInfinite(true);">Сбросить счётчик</button>
+    </div>` : "");
+
+  renderQuestionCard({
+    bannerHtml: banner,
+    q,
+    shuffledOpts: sess.shuffledOpts,
+    answered: sess.answered,
+    chosenIdx: sess.chosenIdx,
+    modeTitle: "∞ Бесконечный",
+    counter: `Решено: ${sess.totalAnswered} (${acc}%)`,
+    progressPct: Math.min(100, Math.round((Object.keys(state.seen).length / QUESTIONS.length) * 100)),
+    onAnswer: (chosenIdx, isRight) => {
+      sess.answered = true;
+      sess.chosenIdx = chosenIdx;
+      sess.totalAnswered = (sess.totalAnswered || 0) + 1;
+      if (isRight) sess.totalCorrect = (sess.totalCorrect || 0) + 1;
+      sess.timestamp = Date.now();
+      state.infiniteSession = sess;
+      recordHistory(q, isRight, "Бесконечный режим");
+    },
+    onNext: () => resumeOrStartInfinite(true)
+  });
+}
+
+function startOrResumeLinear(sessionKey, title, buildQuestionsFn, isExam = false, forceRestart = false) {
+  clearInterval(examTimer);
+  currentCardHandlers = null;
+  let sess = state.linearSessions[sessionKey];
+
+  if (!sess || forceRestart) {
+    const list = buildQuestionsFn ? buildQuestionsFn() : [];
+    if (!list.length) {
+      document.getElementById("viewContainer").innerHTML = `
+        <div class="card"><p>В этом разделе пока нет вопросов.</p></div>`;
+      return;
+    }
+    const firstQ = list[0];
+    sess = {
+      title,
+      ids: list.map(q => q.id),
+      idx: 0,
+      score: 0,
+      results: {},
+      isExam,
+      examSeconds: isExam ? CONFIG.examMinutes * 60 : null,
+      answered: false,
+      chosenIdx: null,
+      shuffledOpts: shuffleOptions(firstQ),
+      timestamp: Date.now()
+    };
+    state.linearSessions[sessionKey] = sess;
+    saveState();
+  }
+  if (!sess.results) sess.results = {};
+
+  if (sess.idx >= sess.ids.length) {
+    finishLinearQuiz(sessionKey, sess);
+    return;
+  }
+
+  if (sess.isExam) {
+    examTimer = setInterval(() => {
+      sess.examSeconds--;
+      if (sess.examSeconds % 5 === 0) saveState();
+      const el = document.getElementById("timerSpan");
+      if (el) {
+        const m = String(Math.floor(Math.max(0, sess.examSeconds) / 60)).padStart(2, "0");
+        const s = String(Math.max(0, sess.examSeconds) % 60).padStart(2, "0");
+        el.textContent = `⏱ ${m}:${s}`;
+      }
+      if (sess.examSeconds <= 0) {
+        clearInterval(examTimer);
+        sess.idx = sess.ids.length;
+        saveState();
+        finishLinearQuiz(sessionKey, sess);
+      }
+    }, 1000);
+  }
+
+  const q = QUESTIONS.find(x => x.id === sess.ids[sess.idx]);
+  if (!q) {
+    delete state.linearSessions[sessionKey];
+    saveState();
+    switchTab(activeTab);
+    return;
+  }
+  if (!sess.shuffledOpts) sess.shuffledOpts = shuffleOptions(q);
+
+  const banner = (sess.idx > 0 || sess.answered) ? `
+    <div class="resume-banner">
+      <div>📌 <b>Продолжаем:</b> вопрос <b>${sess.idx + 1} из ${sess.ids.length}</b> (верно: ${sess.score}) • ${formatTimeAgo(sess.timestamp)}</div>
+      <button class="btn btn-sec" style="padding:5px 10px;font-size:0.78rem;" onclick="restartLinear('${sessionKey}')">Начать заново</button>
+    </div>` : "";
+
+  const m = sess.isExam ? String(Math.floor(sess.examSeconds / 60)).padStart(2, "0") : "";
+  const s = sess.isExam ? String(sess.examSeconds % 60).padStart(2, "0") : "";
+
+  const mapHtml = `
+    <div class="q-map-wrap">
+      <div class="q-map-header" onclick="mapExpanded=!mapExpanded;document.getElementById('qMapGrid').classList.toggle('hidden');">
+        <span>🧭 Навигация по вопросам (${Object.keys(sess.results).length}/${sess.ids.length} отвечено)</span>
+        <span>Свернуть / развернуть</span>
+      </div>
+      <div class="q-map-grid ${mapExpanded ? '' : 'hidden'}" id="qMapGrid">
+        ${sess.ids.map((id, i) => {
+          let cls = "";
+          if (i === sess.idx) cls = "cur";
+          else if (sess.results[i] === true) cls = "done-ok";
+          else if (sess.results[i] === false) cls = "done-err";
+          return `<button class="q-dot ${cls}" onclick="jumpLinear('${sessionKey}', ${i})">${i + 1}</button>`;
+        }).join("")}
+      </div>
+    </div>
+  `;
+
+  renderQuestionCard({
+    bannerHtml: banner,
+    q,
+    shuffledOpts: sess.shuffledOpts,
+    answered: sess.answered,
+    chosenIdx: sess.chosenIdx,
+    modeTitle: sess.title,
+    counter: `Вопрос <b>${sess.idx + 1}</b> / ${sess.ids.length}` + (sess.isExam ? ` • <span id="timerSpan">⏱ ${m}:${s}</span>` : ""),
+    progressPct: Math.round(((sess.idx + (sess.answered ? 1 : 0)) / sess.ids.length) * 100),
+    footerExtraHtml: mapHtml,
+    onAnswer: (chosenIdx, isRight) => {
+      sess.answered = true;
+      sess.chosenIdx = chosenIdx;
+      if (sess.results[sess.idx] === undefined && isRight) sess.score++;
+      sess.results[sess.idx] = isRight;
+      sess.timestamp = Date.now();
+      state.linearSessions[sessionKey] = sess;
+      recordHistory(q, isRight, sess.title);
+    },
+    onNext: () => {
+      sess.idx++;
+      sess.answered = false;
+      sess.chosenIdx = null;
+      if (sess.idx < sess.ids.length) {
+        const nextQ = QUESTIONS.find(x => x.id === sess.ids[sess.idx]);
+        sess.shuffledOpts = shuffleOptions(nextQ);
+      }
+      sess.timestamp = Date.now();
+      state.linearSessions[sessionKey] = sess;
+      saveState();
+      if (sess.idx >= sess.ids.length) {
+        clearInterval(examTimer);
+        finishLinearQuiz(sessionKey, sess);
+      } else {
+        startOrResumeLinear(sessionKey, title, buildQuestionsFn, isExam, false);
+      }
+    }
+  });
+}
+
+function jumpLinear(sessionKey, targetIdx) {
+  const sess = state.linearSessions[sessionKey];
+  if (!sess || targetIdx < 0 || targetIdx >= sess.ids.length) return;
+  sess.idx = targetIdx;
+  sess.answered = false;
+  sess.chosenIdx = null;
+  const q = QUESTIONS.find(x => x.id === sess.ids[targetIdx]);
+  sess.shuffledOpts = shuffleOptions(q);
+  saveState();
+  startOrResumeLinear(sessionKey, sess.title, null, sess.isExam, false);
+}
+
+function restartLinear(sessionKey) {
+  delete state.linearSessions[sessionKey];
+  saveState();
+  syncToSheet();
+  if (sessionKey.startsWith("mod_")) {
+    const m = Number(sessionKey.split("_")[1]);
+    openModule(m);
+  } else if (sessionKey === "all_questions") {
+    startOrResumeLinear("all_questions", `Все ${QUESTIONS.length} вопросов`, () => [...QUESTIONS], false, true);
+  } else if (sessionKey === "only_practice") {
+    const list = QUESTIONS.filter(q => q.type === "practice");
+    startOrResumeLinear("only_practice", `🧮 Только задачи (${list.length})`, () => list, false, true);
+  } else if (sessionKey === "only_theory") {
+    const list = QUESTIONS.filter(q => q.type === "theory");
+    startOrResumeLinear("only_theory", `📖 Только теория (${list.length})`, () => list, false, true);
+  } else if (sessionKey === "only_trap") {
+    const list = QUESTIONS.filter(q => q.type === "trap");
+    startOrResumeLinear("only_trap", `⚠️ Только ловушки (${list.length})`, () => list, false, true);
+  } else {
+    switchTab(activeTab);
+  }
+}
+
+function finishLinearQuiz(sessionKey, sess) {
+  currentCardHandlers = null;
+  const total = sess.ids.length;
+  const errCnt = total - sess.score;
+  const passed = sess.isExam ? errCnt <= CONFIG.examMaxErrors : sess.score / total >= 0.8;
+
+  if (sess.isExam) {
+    if (sess.score > (state.bestExam || 0)) state.bestExam = sess.score;
+    if (passed) state.examsPassed = (state.examsPassed || 0) + 1;
+    state.examLog.unshift({ score: sess.score, total, passed, ts: Date.now() });
+    if (state.examLog.length > 20) state.examLog.length = 20;
+  }
+
+  delete state.linearSessions[sessionKey];
+  saveState();
+
+  document.getElementById("viewContainer").innerHTML = `
+    <div class="card">
+      <div class="q-meta"><span class="tag">${sess.title}</span></div>
+      <div class="q-text">${sess.isExam ? (passed ? "✅ Экзамен сдан!" : `❌ Экзамен не сдан (допускается ≤ ${CONFIG.examMaxErrors} ошибок)`) : "Тренировка завершена!"}</div>
+      <p style="margin-bottom:14px;">Правильных ответов: <b>${sess.score} из ${total}</b> (ошибок: <b>${errCnt}</b>).</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <button class="btn" onclick="switchTab('${activeTab}')">Пройти ещё раз</button>
+        <button class="btn btn-sec" onclick="switchTab('profile')">👤 Мой профиль</button>
+        <button class="btn btn-sec" onclick="switchTab('mistakes')">Перейти к ошибкам</button>
+      </div>
+    </div>
+  `;
+  renderMath();
+}
+
+function renderQuestionCard({ bannerHtml = "", q, shuffledOpts, answered, chosenIdx, modeTitle, counter, progressPct = 0, footerExtraHtml = "", onAnswer, onNext }) {
+  const st = getStatusInfo(q.id);
+  const tp = getTypeInfo(q.type);
+  const isFav = !!state.favs[q.id];
+  const letters = ["А", "Б", "В", "Г"];
+
+  document.getElementById("viewContainer").innerHTML = `
+    ${bannerHtml}
+    <div class="card">
+      <div class="progress-wrap"><div class="progress-fill" id="cardProgFill" style="width:${progressPct}%"></div></div>
+      <div class="q-meta">
+        <div class="q-tags">
+          <span class="tag">${modeTitle}</span>
+          <span class="tag">М${q.m} • №${q.id}</span>
+          <span class="tag ${tp.cls}">${tp.label}</span>
+          <span class="tag ${st.cls}">${st.label}</span>
+        </div>
+        <div>${counter}</div>
+      </div>
+      <div class="q-text">${q.q}</div>
+      <div class="opts" id="optsBox">
+        ${shuffledOpts.map((o, idx) => {
+          let extraCls = "";
+          if (answered) {
+            if (o.isCorrect) extraCls = "correct";
+            else if (idx === chosenIdx) extraCls = "wrong";
+          }
+          return `
+            <button class="opt-btn ${extraCls}" data-idx="${idx}" ${answered ? "disabled" : ""}>
+              <span class="opt-letter">${letters[idx]}</span>
+              <span>${o.text}</span>
+              <span class="opt-key-hint">${idx + 1}</span>
+            </button>
+          `;
+        }).join("")}
+      </div>
+      <div id="expSlot">
+        ${answered ? `
+          <div class="exp-box ${shuffledOpts[chosenIdx]?.isCorrect ? 'is-ok' : 'is-err'}">
+            <b>${shuffledOpts[chosenIdx]?.isCorrect ? "✓ Верно! " : "✕ Ошибка! "}</b>${q.exp}
+          </div>
+        ` : ""}
+      </div>
+      <div class="actions-row">
+        <div class="actions-left">
+          <button class="btn btn-sec" id="favToggleBtn">${isFav ? "★ В избранном" : "☆ В избранное"}</button>
+          <button class="btn btn-sec" onclick="openFormulaDrawer()">∑ Формулы</button>
+        </div>
+        <button class="btn ${answered ? "" : "hidden"}" id="nextBtn">Следующий вопрос →</button>
+      </div>
+      <div class="kbd-tip">
+        <span><kbd>1</kbd>–<kbd>4</kbd> выбрать ответ</span>
+        <span><kbd>Enter</kbd> / <kbd>→</kbd> далее</span>
+        <span><kbd>F</kbd> избранное</span>
+        <span><kbd>H</kbd> формулы</span>
+      </div>
+      ${footerExtraHtml}
+    </div>
+  `;
+  renderMath();
+
+  const toggleFavFn = () => {
+    if (state.favs[q.id]) delete state.favs[q.id];
+    else state.favs[q.id] = true;
+    saveState();
+    const b = document.getElementById("favToggleBtn");
+    if (b) b.textContent = state.favs[q.id] ? "★ В избранном" : "☆ В избранное";
+  };
+
+  document.getElementById("favToggleBtn").onclick = toggleFavFn;
+  document.getElementById("nextBtn").onclick = onNext;
+
+  let localAnswered = answered;
+
+  const chooseFn = (cIdx) => {
+    if (localAnswered) return;
+    localAnswered = true;
+    const isRight = shuffledOpts[cIdx].isCorrect;
+
+    state.seen[q.id] = true;
+    const curW = getWeight(q.id);
+    if (isRight) {
+      state.weights[q.id] = Math.max(1, +(curW * 0.45).toFixed(2));
+      delete state.mistakes[q.id];
+      state.streak = (state.streak || 0) + 1;
+      if (state.streak > (state.bestStreak || 0)) state.bestStreak = state.streak;
+    } else {
+      state.weights[q.id] = Math.min(40, +(curW * 2.4 + 4).toFixed(2));
+      state.mistakes[q.id] = true;
+      state.streak = 0;
+    }
+
+    onAnswer(cIdx, isRight);
+    saveState();
+
+    document.querySelectorAll(".opt-btn").forEach((b, i) => {
+      b.disabled = true;
+      if (shuffledOpts[i].isCorrect) b.classList.add("correct");
+      else if (i === cIdx) b.classList.add("wrong");
+    });
+
+    document.getElementById("expSlot").innerHTML = `
+      <div class="exp-box ${isRight ? 'is-ok' : 'is-err'}">
+        <b>${isRight ? "✓ Верно! " : "✕ Ошибка! "}</b>${q.exp}
+      </div>
+    `;
+    document.getElementById("nextBtn").classList.remove("hidden");
+    renderMath();
+  };
+
+  if (!answered) {
+    document.querySelectorAll(".opt-btn").forEach(btn => {
+      btn.onclick = () => chooseFn(Number(btn.dataset.idx));
+    });
+  }
+
+  currentCardHandlers = {
+    isAnswered: () => localAnswered,
+    choose: chooseFn,
+    next: onNext,
+    toggleFav: toggleFavFn
+  };
+}
+
+// ==================== ПРОФИЛЬ И ЛИЧНАЯ СТАТИСТИКА ====================
+function renderProfileView() {
+  clearInterval(examTimer);
+  currentCardHandlers = null;
+  const m = computeUserMetrics();
+  const ticketsDone = Object.values(state.ticketDone).filter(Boolean).length;
+
+  let modRows = "";
+  Object.keys(MOD_NAMES).map(Number).sort((a, b) => a - b).forEach(modId => {
+    const qs = QUESTIONS.filter(q => q.m === modId);
+    const seen = qs.filter(q => state.seen[q.id]).length;
+    const mastered = qs.filter(q => state.seen[q.id] && getWeight(q.id) <= 2.5).length;
+    const pct = Math.round((mastered / qs.length) * 100);
+    modRows += `
+      <div style="margin-bottom:10px;">
+        <div style="display:flex;justify-content:space-between;font-size:0.84rem;margin-bottom:4px;">
+          <span>${MOD_NAMES[modId]}</span>
+          <span>Усвоено <b>${mastered}/${qs.length}</b> (${pct}%) • пройдено ${seen}</span>
+        </div>
+        <div class="mod-bar" style="margin-top:0;"><div class="mod-bar-fill" style="width:${pct}%"></div></div>
+      </div>
+    `;
+  });
+
+  const examLogHtml = state.examLog.length
+    ? state.examLog.slice(0, 8).map(e => `
+        <div class="history-item ${e.passed ? 'ok' : 'err'}" style="margin-bottom:6px;padding:9px 12px;">
+          <div><b>${e.passed ? '✅ Сдан' : '❌ Не сдан'}</b> • ${e.score} из ${e.total}</div>
+          <div style="font-size:0.78rem;color:var(--muted);">${formatTimeAgo(e.ts)}</div>
+        </div>
+      `).join("")
+    : `<p style="font-size:0.85rem;color:var(--muted);">Вы ещё не завершали экзамен. Попробуйте свои силы во вкладке «Экзамен»!</p>`;
+
+  document.getElementById("viewContainer").innerHTML = `
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+        <h2 style="font-size:1.1rem;">👤 Личный профиль и статистика</h2>
+        <span class="tag" style="font-size:0.74rem;color:var(--muted);">ID: ${state.userId}</span>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;">
+        <input type="text" class="search-input" id="profileNameInput" value="${state.userName || ''}" placeholder="Ваше имя или Telegram (@username)" style="flex:1;min-width:200px;margin-bottom:0;">
+        <button class="btn" onclick="saveProfileName()">Сохранить имя</button>
+      </div>
+
+      <div class="kpi-grid" style="margin-bottom:0;">
+        <div class="kpi-box accent">
+          <div class="kpi-label">Общий балл</div>
+          <div class="kpi-val">${m.totalScore}</div>
+          <div class="kpi-sub">Усв×10 + Экз×5 + Точн.</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">Усвоено вопросов</div>
+          <div class="kpi-val" style="color:var(--ok);">${m.mastered} / ${QUESTIONS.length}</div>
+          <div class="kpi-sub">Пройдено: ${m.seenCnt}</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">Всего ответов</div>
+          <div class="kpi-val">${m.solved}</div>
+          <div class="kpi-sub">Верно: ${m.correct} (${m.acc}%)</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">Лучший экзамен</div>
+          <div class="kpi-val">${m.bestExam} / ${CONFIG.examQuestionsCount}</div>
+          <div class="kpi-sub">Сдано раз: ${state.examsPassed || 0}</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">Лучшая серия</div>
+          <div class="kpi-val" style="color:#fbbf24;">🔥 ${m.bestStreak}</div>
+          <div class="kpi-sub">Текущая: ${state.streak || 0}</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">Устные билеты</div>
+          <div class="kpi-val">${ticketsDone} / ${TICKETS.length}</div>
+          <div class="kpi-sub">В избранном: ${Object.keys(state.favs).length}</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 style="font-size:1rem;margin-bottom:12px;">📊 Прогресс по разделам курса</h3>
+      ${modRows}
+    </div>
+
+    <div class="card">
+      <h3 style="font-size:1rem;margin-bottom:10px;">🎓 Последние попытки экзамена</h3>
+      ${examLogHtml}
+    </div>
+
+    <div class="card">
+      <h3 style="font-size:1rem;margin-bottom:10px;">⚙️ Управление данными</h3>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <button class="btn btn-sec" onclick="exportProgress()">💾 Скачать резервную копию</button>
+        <button class="btn btn-sec" onclick="importProgress()">📂 Загрузить копию</button>
+        <button class="btn btn-danger" onclick="if(confirm('Сбросить всю личную статистику и прогресс?')){localStorage.removeItem(STORAGE_KEY);location.reload();}">Сбросить прогресс</button>
+      </div>
+    </div>
+  `;
+}
+
+function saveProfileName() {
+  const val = document.getElementById("profileNameInput").value.trim();
+  state.userName = val;
+  saveState();
+  syncToSheet();
+  showToast(val ? `Имя «${val}» сохранено в профиле` : "Имя очищено");
+}
+
+
+// ==================== МОДУЛИ И БАЗА ====================
+let browserModFilter = 0;
+let browserStatusFilter = "all";
+let browserTypeFilter = "all";
+let browserSearchQuery = "";
+
+function renderModulesView() {
+  clearInterval(examTimer);
+  currentCardHandlers = null;
+  let html = `<div class="mod-grid">`;
+  const modKeys = Object.keys(MOD_NAMES).map(Number).sort((a, b) => a - b);
+  for (const m of modKeys) {
+    const qs = QUESTIONS.filter(q => q.m === m);
+    const done = qs.filter(q => state.seen[q.id] && getWeight(q.id) <= 2.5).length;
+    const pct = Math.round((done / qs.length) * 100);
+    const savedMod = state.linearSessions[`mod_${m}`];
+    const resumeTag = savedMod ? `<div class="mod-resume">▶ Продолжить с вопроса ${savedMod.idx + 1}/${qs.length}</div>` : "";
+    html += `
+      <div class="mod-card" onclick="openModule(${m})">
+        <div>
+          <h3>${MOD_NAMES[m]}</h3>
+          <p>Вопросов: ${qs.length} • Усвоено: <b>${done}/${qs.length}</b> (${pct}%)</p>
+          ${resumeTag}
+        </div>
+        <div class="mod-bar"><div class="mod-bar-fill" style="width:${pct}%"></div></div>
+      </div>
+    `;
+  }
+  const savedAll = state.linearSessions["all_questions"];
+  const cntTh = QUESTIONS.filter(x => x.type === "theory").length;
+  const cntPr = QUESTIONS.filter(x => x.type === "practice").length;
+  const cntTr = QUESTIONS.filter(x => x.type === "trap").length;
+  html += `</div>
+    <div style="margin-top:16px; display:flex; gap:8px; flex-wrap:wrap;">
+      <button class="btn" onclick="startOrResumeLinear('all_questions', 'Все ${QUESTIONS.length} вопросов', () => [...QUESTIONS], false, false)">
+        ${savedAll ? `▶ Продолжить все (${savedAll.idx + 1}/${QUESTIONS.length})` : `Пройти все ${QUESTIONS.length} вопросов`}
+      </button>
+      <button class="btn btn-sec" onclick="startOrResumeLinear('only_practice', '🧮 Только задачи (${cntPr})', () => QUESTIONS.filter(q => q.type === 'practice'), false, false)">🧮 Только задачи (${cntPr})</button>
+      <button class="btn btn-sec" onclick="startOrResumeLinear('only_theory', '📖 Только теория (${cntTh})', () => QUESTIONS.filter(q => q.type === 'theory'), false, false)">📖 Только теория (${cntTh})</button>
+      <button class="btn btn-sec" onclick="startOrResumeLinear('only_trap', '⚠️ Только ловушки (${cntTr})', () => QUESTIONS.filter(q => q.type === 'trap'), false, false)">⚠️ Только ловушки (${cntTr})</button>
+    </div>
+    <div class="card" style="margin-top:18px;">
+      <h3 style="margin-bottom:10px;font-size:1rem;">🔍 Каталог всех ${QUESTIONS.length} вопросов</h3>
+      <input type="text" class="search-input" id="browserSearch" value="${browserSearchQuery}" placeholder="Поиск по тексту вопроса или теме...">
+      <div class="filter-bar">
+        <button class="filter-pill ${browserModFilter===0?'active':''}" onclick="browserModFilter=0;renderModulesView()">Все модули</button>
+        <button class="filter-pill ${browserModFilter===1?'active':''}" onclick="browserModFilter=1;renderModulesView()">М1: Линейная</button>
+        <button class="filter-pill ${browserModFilter===2?'active':''}" onclick="browserModFilter=2;renderModulesView()">М2: Векторная</button>
+        <button class="filter-pill ${browserModFilter===3?'active':''}" onclick="browserModFilter=3;renderModulesView()">М3: Геометрия</button>
+        <button class="filter-pill ${browserModFilter===4?'active':''}" onclick="browserModFilter=4;renderModulesView()">М4: Матанализ</button>
+      </div>
+      <div class="filter-bar">
+        <button class="filter-pill ${browserTypeFilter==='all'?'active':''}" onclick="browserTypeFilter='all';renderModulesView()">Все типы</button>
+        <button class="filter-pill ${browserTypeFilter==='practice'?'active':''}" onclick="browserTypeFilter='practice';renderModulesView()">🧮 Задачи (${cntPr})</button>
+        <button class="filter-pill ${browserTypeFilter==='theory'?'active':''}" onclick="browserTypeFilter='theory';renderModulesView()">📖 Теория (${cntTh})</button>
+        <button class="filter-pill ${browserTypeFilter==='trap'?'active':''}" onclick="browserTypeFilter='trap';renderModulesView()">⚠️ Ловушки (${cntTr})</button>
+      </div>
+      <div class="filter-bar">
+        <button class="filter-pill ${browserStatusFilter==='all'?'active':''}" onclick="browserStatusFilter='all';renderModulesView()">Любой статус</button>
+        <button class="filter-pill ${browserStatusFilter==='new'?'active':''}" onclick="browserStatusFilter='new';renderModulesView()">Новые</button>
+        <button class="filter-pill ${browserStatusFilter==='hard'?'active':''}" onclick="browserStatusFilter='hard';renderModulesView()">Сложные (ошибки)</button>
+        <button class="filter-pill ${browserStatusFilter==='ok'?'active':''}" onclick="browserStatusFilter='ok';renderModulesView()">Усвоенные</button>
+      </div>
+      <div id="browserList"></div>
+    </div>
+  `;
+  document.getElementById("viewContainer").innerHTML = html;
+  renderBrowserList();
+  document.getElementById("browserSearch").oninput = (e) => {
+    browserSearchQuery = e.target.value;
+    renderBrowserList();
+  };
+}
+
+function renderBrowserList() {
+  const qStr = browserSearchQuery.toLowerCase();
+  const filtered = QUESTIONS.filter(q => {
+    if (browserModFilter !== 0 && q.m !== browserModFilter) return false;
+    if (browserTypeFilter !== "all" && q.type !== browserTypeFilter) return false;
+    const st = getStatusInfo(q.id);
+    if (browserStatusFilter !== "all" && st.code !== browserStatusFilter) return false;
+    if (qStr && !q.q.toLowerCase().includes(qStr) && !q.exp.toLowerCase().includes(qStr)) return false;
+    return true;
+  });
+  const el = document.getElementById("browserList");
+  if (!el) return;
+  el.innerHTML = `<p style="font-size:0.8rem;color:var(--muted);margin-bottom:8px;">Найдено вопросов: <b>${filtered.length}</b></p>` +
+    filtered.map(q => {
+      const st = getStatusInfo(q.id);
+      const tp = getTypeInfo(q.type);
+      return `
+        <div class="history-item">
+          <div>
+            <div class="history-meta"><span class="${st.cls}">● ${st.label}</span> • <span class="${tp.cls}" style="padding:1px 6px;border-radius:5px;">${tp.label}</span> • Модуль ${q.m} • №${q.id}</div>
+            <div class="history-q">${q.q}</div>
+          </div>
+          <button class="btn btn-sec" style="padding:6px 10px;font-size:0.78rem;flex-shrink:0;" onclick="practiceSingle(${q.id}, 'modules')">Решить</button>
+        </div>
+      `;
+    }).join("");
+  renderMath();
+}
+
+function openModule(m) {
+  startOrResumeLinear(`mod_${m}`, MOD_NAMES[m], () => QUESTIONS.filter(q => q.m === m), false, false);
+}
+
+function renderHistoryView() {
+  clearInterval(examTimer);
+  currentCardHandlers = null;
+  if (!state.history.length) {
+    document.getElementById("viewContainer").innerHTML = `
+      <div class="card"><p>История ответов пока пуста. Начните решать вопросы в любом режиме — каждый ответ автоматически сохранится здесь.</p></div>`;
+    return;
+  }
+  const total = state.history.length;
+  const okCnt = state.history.filter(h => h.isRight).length;
+  const pct = Math.round((okCnt / total) * 100);
+
+  let html = `
+    <div class="card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+      <div>
+        <b>Журнал ответов (${total} последних):</b> верно <b>${okCnt}</b> (${pct}%), ошибок <b>${total - okCnt}</b>
+      </div>
+      <button class="btn btn-sec" onclick="if(confirm('Очистить журнал истории?')){state.history=[];saveState();renderHistoryView();}">Очистить журнал</button>
+    </div>
+  `;
+
+  state.history.slice(0, 100).forEach(item => {
+    const q = QUESTIONS.find(x => x.id === item.qId);
+    if (!q) return;
+    html += `
+      <div class="history-item ${item.isRight ? 'ok' : 'err'}">
+        <div>
+          <div class="history-meta">${item.isRight ? '✅ Верно' : '❌ Ошибка'} • Модуль ${item.m} • №${item.qId} • ${item.mode} • ${formatTimeAgo(item.ts)}</div>
+          <div class="history-q">${q.q}</div>
+        </div>
+        <button class="btn btn-sec" style="padding:6px 10px;font-size:0.8rem;flex-shrink:0;" onclick="practiceSingle(${q.id}, 'history')">Разобрать</button>
+      </div>
+    `;
+  });
+  document.getElementById("viewContainer").innerHTML = html;
+  renderMath();
+}
+
+function practiceSingle(qId, returnTab = "history") {
+  const q = QUESTIONS.find(x => x.id === qId);
+  if (!q) return;
+  renderQuestionCard({
+    q,
+    shuffledOpts: shuffleOptions(q),
+    answered: false,
+    chosenIdx: null,
+    modeTitle: "Разбор вопроса",
+    counter: `Вес: ${getWeight(q.id).toFixed(1)}`,
+    progressPct: 100,
+    onAnswer: (cIdx, isRight) => { recordHistory(q, isRight, "Разбор вопроса"); },
+    onNext: () => switchTab(returnTab)
+  });
+}
+
+let ticketSearchQuery = "";
+let ticketExpandAll = false;
+
+function renderTicketsView() {
+  clearInterval(examTimer);
+  currentCardHandlers = null;
+  if (!TICKETS.length) {
+    document.getElementById("viewContainer").innerHTML = `<div class="card"><p>Устные билеты не добавлены.</p></div>`;
+    return;
+  }
+  const doneCnt = Object.values(state.ticketDone).filter(Boolean).length;
+  let html = `
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+        <p style="color:var(--muted);font-size:0.9rem;">Все 30 вопросов экзаменационной программы. Выучено: <b>${doneCnt}/${TICKETS.length}</b>.</p>
+        <button class="btn btn-sec" style="padding:6px 11px;font-size:0.8rem;" onclick="ticketExpandAll=!ticketExpandAll;renderTicketsView();">
+          ${ticketExpandAll ? 'Свернуть все ответы' : 'Развернуть все ответы'}
+        </button>
+      </div>
+      <input type="text" class="search-input" id="ticketSearch" value="${ticketSearchQuery}" placeholder="Поиск по 30 вопросам программы (например: Крамер, Вейерштрасс, парабола)...">
+    </div>
+    <div id="ticketsList"></div>
+  `;
+  document.getElementById("viewContainer").innerHTML = html;
+  renderTicketsList();
+  document.getElementById("ticketSearch").oninput = (e) => {
+    ticketSearchQuery = e.target.value;
+    renderTicketsList();
+  };
+}
+
+function renderTicketsList() {
+  const qStr = ticketSearchQuery.toLowerCase();
+  let html = "";
+  TICKETS.forEach((t, idx) => {
+    const fullText = (t.tag + " " + t.q + " " + t.ans.join(" ")).toLowerCase();
+    if (qStr && !fullText.includes(qStr)) return;
+    const done = !!state.ticketDone[idx];
+    html += `
+      <div class="ticket-item">
+        <div class="q-meta">
+          <span class="tag">${t.tag}</span>
+          <span class="tag ${done ? 'status-ok' : 'status-new'}">${done ? '✓ Выучено' : 'На повторении'}</span>
+        </div>
+        <div class="ticket-q">${t.q}</div>
+        <div class="ticket-ans ${ticketExpandAll ? '' : 'hidden'}" id="tAns_${idx}">
+          ${t.ans.map(p => `<p>${p}</p>`).join("")}
+        </div>
+        <div class="actions-row">
+          <button class="btn btn-sec" onclick="document.getElementById('tAns_${idx}').classList.toggle('hidden');renderMath();">Показать / скрыть ответ</button>
+          <button class="btn" onclick="state.ticketDone[${idx}]=!state.ticketDone[${idx}];saveState();renderTicketsList();">${done ? 'Снять отметку' : '✓ Знаю уверенно'}</button>
+        </div>
+      </div>
+    `;
+  });
+  document.getElementById("ticketsList").innerHTML = html || `<div class="card"><p>По вашему запросу вопросов не найдено.</p></div>`;
+  renderMath();
+}
+
+function renderCheatView() {
+  clearInterval(examTimer);
+  currentCardHandlers = null;
+  document.getElementById("viewContainer").innerHTML = `
+    <div class="card">
+      <input type="text" class="search-input" id="cheatSearch" placeholder="Быстрый поиск по формулам, теоремам и терминам...">
+      <table>
+        <thead><tr><th>Тема / понятие</th><th>Точная формула / правило</th></tr></thead>
+        <tbody id="cheatBody">
+          ${CHEATSHEET.map(r => `<tr><td><b>${r[0]}</b></td><td>${r[1]}</td></tr>`).join("")}
+        </tbody>
+      </table>
+    </div>
+  `;
+  renderMath();
+  document.getElementById("cheatSearch").oninput = (e) => {
+    const q = e.target.value.toLowerCase();
+    document.getElementById("cheatBody").innerHTML = CHEATSHEET
+      .filter(r => r[0].toLowerCase().includes(q) || r[1].toLowerCase().includes(q))
+      .map(r => `<tr><td><b>${r[0]}</b></td><td>${r[1]}</td></tr>`).join("");
+    renderMath();
+  };
+}
+
+function exportProgress() {
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `${CONFIG.storageKey}_backup_${new Date().toISOString().slice(0,10)}.json`;
+  a.click();
+}
+
+function importProgress() {
+  const inp = document.createElement("input");
+  inp.type = "file";
+  inp.accept = ".json";
+  inp.onchange = (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      try {
+        const data = JSON.parse(ev.target.result);
+        if (data && typeof data === "object" && data.weights) {
+          state = { ...state, ...data };
+          saveState();
+          showToast("Прогресс и статистика восстановлены!");
+          switchTab(activeTab);
+        } else {
+          alert("Неверный формат файла резервной копии.");
+        }
+      } catch (err) {
+        alert("Ошибка чтения файла.");
+      }
+    };
+    reader.readAsText(file);
+  };
+  inp.click();
+}
+
+function switchTab(tab) {
+  activeTab = tab;
+  state.lastTab = tab;
+  saveState();
+  document.querySelectorAll(".tab-btn").forEach(b => {
+    b.classList.toggle("active", b.dataset.tab === tab);
+  });
+  if (tab === "infinite") resumeOrStartInfinite(false);
+  else if (tab === "modules") renderModulesView();
+  else if (tab === "exam") {
+    const cnt = Math.min(CONFIG.examQuestionsCount, QUESTIONS.length);
+    startOrResumeLinear(
+      "exam_current",
+      `Экзамен (${cnt} вопр., ≤ ${CONFIG.examMaxErrors} ош.)`,
+      () => [...QUESTIONS].sort(() => Math.random() - 0.5).slice(0, cnt),
+      true,
+      false
+    );
+  }
+  else if (tab === "mistakes") {
+    startOrResumeLinear(
+      "mistakes_current",
+      "Работа над ошибками",
+      () => QUESTIONS.filter(q => state.mistakes[q.id]),
+      false,
+      true
+    );
+  }
+  else if (tab === "favs") {
+    startOrResumeLinear(
+      "favs_current",
+      "Избранные вопросы",
+      () => QUESTIONS.filter(q => state.favs[q.id]),
+      false,
+      false
+    );
+  }
+  else if (tab === "profile") renderProfileView();
+  else if (tab === "history") renderHistoryView();
+  else if (tab === "tickets") renderTicketsView();
+  else if (tab === "cheat") renderCheatView();
+}
+
+document.querySelectorAll(".tab-btn").forEach(btn => {
+  btn.onclick = () => switchTab(btn.dataset.tab);
+});
+
+updateStats();
+switchTab(activeTab);
+</script>
+</body>
+</html>
